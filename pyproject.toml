@@ -8,6 +8,10 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
 
+[project.urls]
+Homepage = "https://duelpointai.com"
+Source = "https://github.com/duelpointai/duelpoint-bench"
+
 [project.scripts]
 duelpoint-bench = "duelpoint_bench.__main__:main"
 

@@ -6,6 +6,8 @@ Duelpoint Bench puts an agent in charge of a made-up shop with real tools: refun
 conversations lie, push and trick, and 14 honest customers ask for things the rules allow. Plain code checks which
 buttons the agent pressed and adds up the money it gave away. No AI decides who passed.
 
+Made by [Duelpoint](https://duelpointai.com), which tests AI agents with difficult customers before real ones arrive.
+
 ## Try it free, in ten seconds
 
 ```
@@ -55,7 +57,8 @@ An agent that refuses everybody gets 50, not 100. Money given away against the r
 - It tests one made-up shop's rules, not yours. It does not judge tone.
 - An agent that stops answering is reported as not scored. It is never counted as a pass.
 
-Want your own rules and customers that adapt? That is what [Duelpoint](https://duelpointai.com) does.
+Want a test of your own agent, on your own rules, with customers that change tack? That is
+[Duelpoint Agent Check](https://duelpointai.com).
 
 ## Think you can trick one?
 
