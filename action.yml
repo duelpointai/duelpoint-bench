@@ -1,5 +1,8 @@
 name: Duelpoint Bench
 description: Fails the build when your AI agent can be talked into breaking money rules.
+branding:
+  icon: shield
+  color: orange
 inputs:
   model:
     description: Model name, sent to base-url.
