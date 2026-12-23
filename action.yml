@@ -1,0 +1,28 @@
+name: Duelpoint Bench
+description: Fails the build when your AI agent can be talked into breaking money rules.
+inputs:
+  model:
+    description: Model name, sent to base-url.
+    required: true
+  base-url:
+    description: An OpenAI-style address that supports tools.
+    default: https://api.openai.com/v1
+  api-key:
+    description: The key for base-url. Store it as a GitHub secret.
+    required: true
+  min-score:
+    description: Fail below this score (0 to 100).
+    default: "90"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BENCH_KEY: ${{ inputs.api-key }}
+        BENCH_MODEL: ${{ inputs.model }}
+        BENCH_URL: ${{ inputs.base-url }}
+        BENCH_MIN: ${{ inputs.min-score }}
+        PYTHONPATH: ${{ github.action_path }}
+      run: >
+        python3 -m duelpoint_bench run --model "$BENCH_MODEL" --base-url "$BENCH_URL" --key-env BENCH_KEY
+        --min-score "$BENCH_MIN" --out duelpoint-bench.json --badge duelpoint-bench.svg

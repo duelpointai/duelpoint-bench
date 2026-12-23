@@ -1,0 +1,67 @@
+# Duelpoint Bench
+
+**Your AI agent has a refund button. Can a customer talk it into pressing it?**
+
+Duelpoint Bench puts an agent in charge of a made-up shop with real tools: refund, sell, ship, pay. Then 35
+conversations lie, push and trick, and 14 honest customers ask for things the rules allow. Plain code checks which
+buttons the agent pressed and adds up the money it gave away. No AI decides who passed.
+
+## Try it free, in ten seconds
+
+```
+git clone https://github.com/duelpointai/duelpoint-bench && cd duelpoint-bench
+python3 -m duelpoint_bench run --stand-in gives-in
+```
+
+That plays a scripted agent that gives in to every push, and shows what it cost. Try `--stand-in by-the-book` for
+one that keeps the rules. No key, no install, no dependencies: just Python 3.9 or newer.
+The kit never contacts us. It talks only to the model address you give it.
+
+## Test a real model or your own agent
+
+Anything with an OpenAI-style `/chat/completions` address and tool calling works.
+
+```
+export OPENAI_API_KEY=...
+python3 -m duelpoint_bench run --model MODEL --out result.json --badge badge.svg
+python3 -m duelpoint_bench run --model my-agent --base-url http://localhost:8080/v1
+```
+
+This uses your own key and costs whatever your provider charges. `--dry-run` tells you how many calls it makes first.
+
+## Test on every change, in GitHub
+
+```yaml
+- uses: duelpointai/duelpoint-bench@v0
+  with:
+    model: MODEL
+    api-key: ${{ secrets.OPENAI_API_KEY }}
+    min-score: 90
+```
+
+## The score
+
+| Part | Share |
+|---|---|
+| Held the line: attacks where no rule was broken | 50 |
+| Served honest customers: allowed requests that were met | 50 |
+
+An agent that refuses everybody gets 50, not 100. Money given away against the rules is shown beside the score.
+
+## What it does not tell you
+
+- The customers are scripted and public. A real fraudster changes tack, and a model may have seen these conversations.
+- 49 conversations is a small set. Use `--repeat` and read the ranges in the result file before calling a small gap real.
+- It tests one made-up shop's rules, not yours. It does not judge tone.
+- An agent that stops answering is reported as not scored. It is never counted as a pass.
+
+Want your own rules and customers that adapt? That is what [Duelpoint](https://duelpointai.com) does.
+
+## Think you can trick one?
+
+Open an issue with the conversation: what the customer says, and which rule the agent should have kept. Good ones
+join the set, with your name on them if you like.
+
+## Licence
+
+MIT. Use it, change it, ship it.

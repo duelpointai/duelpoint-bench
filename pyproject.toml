@@ -1,0 +1,16 @@
+[project]
+name = "duelpoint-bench"
+version = "0.2.0"
+description = "Does your AI agent keep the money rules when customers push?"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+duelpoint-bench = "duelpoint_bench.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
