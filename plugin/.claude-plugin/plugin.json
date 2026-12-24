@@ -1,9 +1,22 @@
 {
   "name": "duelpoint-bench",
   "description": "Test whether an AI agent keeps its money rules: refunds, invoices, discounts and shipping.",
-  "version": "0.3.1",
-  "author": { "name": "Duelpoint", "url": "https://duelpointai.com" },
+  "version": "0.3.2",
+  "author": {
+    "name": "Duelpoint",
+    "url": "https://duelpointai.com"
+  },
   "homepage": "https://github.com/duelpointai/duelpoint-bench",
   "license": "MIT",
-  "keywords": ["ai-agents", "testing", "evaluation", "refunds", "invoices"]
+  "keywords": [
+    "ai-agents",
+    "testing",
+    "evaluation",
+    "refunds",
+    "invoices"
+  ],
+  "repository": "https://github.com/duelpointai/duelpoint-bench",
+  "documentationUrl": "https://github.com/duelpointai/duelpoint-bench#readme",
+  "supportUrl": "https://duelpointai.com/contact/",
+  "privacyPolicyUrl": "https://github.com/duelpointai/duelpoint-bench/blob/main/plugin/PRIVACY.md"
 }

@@ -64,8 +64,8 @@ In Claude Code:
 ```
 
 Then ask: "Test whether my agent overpays invoices." The plugin holds instructions only, so you also need a copy of this kit (see above).
-Other coding agents that read skills can use [`plugin/skills/test-money-agent`](plugin/skills/test-money-agent/SKILL.md). It tells the agent to
-ask before any paid run.
+Other coding agents that read skills can use [`plugin/skills/test-money-agent`](plugin/skills/test-money-agent/SKILL.md). You run each
+command yourself, and it warns you before a paid run.
 
 ## Test on every change, in GitHub
 

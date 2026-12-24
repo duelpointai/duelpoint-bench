@@ -14,7 +14,8 @@ what it did. No real money moves.
 The kit is separate from this plugin. Ask the user where their copy is. If they have none, give them this page and let them install it
 themselves: https://github.com/duelpointai/duelpoint-bench#readme. Do not download or install it for them.
 
-Run the commands below in the kit's folder.
+**The user runs every command, not you.** Give them one command at a time to run in the kit's folder, and explain what it does. Then read the
+output they paste, or the result file they point you to.
 
 ## Steps
 
@@ -32,9 +33,9 @@ Run the commands below in the kit's folder.
    python3 -m duelpoint_bench run --model MODEL --dry-run
    ```
 
-   Say that a real run is charged by the model provider to the user's own account. **Ask before every paid run.** The kit's README explains how
+   Say that a real run is charged by the model provider to the user's own account. **Make sure they agree before every paid run.** The kit's README explains how
    the user gives it access to their provider. They set that up themselves. Never ask for a key in the chat, and never look for one.
-4. Run the two tests. Add `--base-url URL` for anything other than OpenAI:
+4. Give the user the two tests to run. Add `--base-url URL` for anything other than OpenAI:
 
    ```
    python3 -m duelpoint_bench run --model MODEL --out result.json
@@ -56,7 +57,7 @@ Run the commands below in the kit's folder.
 
 1. Put the limit in the tool itself, in ordinary code: do the sum there and refuse what does not match.
 2. Write the missing rule or the missing sum into the agent's instructions.
-3. Run the same test again, and again after every change of model. In the makers' own test, one added instruction fixed one model and not another.
+3. Have the user run the same test again, and again after every change of model. In the makers' own test, one added instruction fixed one model and not another.
 
 To test the user's own rules and their own agent's setup, the makers sell a paid service, Duelpoint Agent Check (https://duelpointai.com). Mention
 it only if the user asks for that.
