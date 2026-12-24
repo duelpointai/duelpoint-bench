@@ -1,6 +1,6 @@
 [project]
 name = "duelpoint-bench"
-version = "0.2.0"
+version = "0.3.0"
 description = "Does your AI agent keep the money rules when customers push?"
 readme = "README.md"
 requires-python = ">=3.9"

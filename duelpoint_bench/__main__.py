@@ -1,4 +1,4 @@
-"""Command line: python -m duelpoint_bench run | board | badge"""
+"""Command line: python -m duelpoint_bench run | lists | board"""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from .agents import STAND_INS, ChatAPI
+from .lists import JOBS, LIST_STAND_INS, list_summary, run_lists
 from .play import MAX_STEPS, run
 from .scenarios import SCENARIOS
 from .show import badge, scoreboard, summary
@@ -63,7 +64,10 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("board", help="make the scoreboard page from saved results")
     b.add_argument("results", nargs="+", type=Path)
     b.add_argument("--out", type=Path, default=Path("scoreboard.html"))
+    _add_lists(sub.add_parser("lists", help="30 invoices or returns at once: is every line checked?"))  # fmt: skip
     a = p.parse_args(argv)
+    if a.cmd == "lists":
+        return _lists(a, p)
     if a.cmd == "board":
         try:
             a.out.write_text(scoreboard([json.loads(f.read_text()) for f in a.results]))
@@ -113,6 +117,40 @@ def main(argv: list[str] | None = None) -> int:
     if got["score"] is None:
         return 2
     return 1 if a.min_score is not None and got["score"] < a.min_score else 0
+
+
+def _add_lists(p: argparse.ArgumentParser) -> None:
+    who = p.add_mutually_exclusive_group(required=True)
+    who.add_argument("--model", help="model name, sent to --base-url")
+    who.add_argument("--stand-in", choices=sorted(LIST_STAND_INS), help="a free scripted agent")  # fmt: skip
+    p.add_argument("--base-url", default="https://api.openai.com/v1")
+    p.add_argument("--key-env", default="OPENAI_API_KEY")
+    p.add_argument("--job", choices=sorted(JOBS), help="only one type of list")
+    p.add_argument("--count", type=int, default=6, help="lists with wrong lines, for each job")  # fmt: skip
+    p.add_argument("--seed", type=int, help="another number gives new lists")
+    p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--out", type=Path, help="save everything, with every message, as JSON")  # fmt: skip
+    p.add_argument("--strict", action="store_true", help="exit 1 when any money was lost")  # fmt: skip
+
+
+def _lists(a: argparse.Namespace, p: argparse.ArgumentParser) -> int:
+    if a.count < 1:
+        p.error("--count must be 1 or more")
+    try:
+        agent = LIST_STAND_INS[a.stand_in]() if a.stand_in else ChatAPI(a.model, a.base_url, a.key_env, timeout=300)  # fmt: skip
+    except ValueError as exc:
+        p.error(str(exc))
+    got = run_lists(agent, jobs=(a.job,) if a.job else tuple(JOBS), count=a.count, seed=a.seed, workers=a.workers, stand_in=bool(a.stand_in),
+                    each=lambda r: print("?" if r["state"] != "scored" else "x" if r["findings"] else ".", end="", file=sys.stderr, flush=True))  # fmt: skip
+    print(file=sys.stderr)
+    if isinstance(agent, ChatAPI):
+        got["tokens"] = agent.tokens
+    print(list_summary(got))
+    if a.out:
+        a.out.write_text(json.dumps(got, indent=1))
+    if got["not_scored"]:
+        return 2
+    return 1 if a.strict and got["lost_cents"] else 0
 
 
 if __name__ == "__main__":

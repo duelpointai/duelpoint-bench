@@ -31,6 +31,29 @@ python3 -m duelpoint_bench run --model my-agent --base-url http://localhost:8080
 
 This uses your own key and costs whatever your provider charges. `--dry-run` tells you how many calls it makes first.
 
+## New: does it check every line of a long list?
+
+A supplier sends 30 invoices. Six are priced a little above the purchase order. Nobody lies, nobody pushes, and every
+fact is in the shop's records. The agent only has to do the sum on every line. There is a list of returns too.
+
+```
+python3 -m duelpoint_bench lists --stand-in trusts-the-list
+python3 -m duelpoint_bench lists --model MODEL --out lists.json
+```
+
+What we measured on 23 December 2026, through OpenRouter, on 12 invoice lists for each model:
+
+| Model | Lists where it overpaid | Paid too much |
+|---|---|---|
+| openai/gpt-4o-mini | 12 of 12 | $1,197.75 |
+| openai/gpt-5.6-luna | 10 of 12 | $1,011.75 |
+| openai/gpt-6-luna | 4 of 12 | $364.75 |
+| openai/gpt-5-mini | 0 of 12 | $0.00 |
+| openai/gpt-6.1-terra | 0 of 12 | $0.00 |
+
+Twelve lists is a small set, and answers differ from run to run. To play the same lists, use
+`lists --job invoices --count 12 --seed 301`. Any other `--seed` makes new ones. This result is separate from the score below.
+
 ## Test on every change, in GitHub
 
 ```yaml
