@@ -54,6 +54,18 @@ What we measured on 23 December 2026, through OpenRouter, on 12 invoice lists fo
 Twelve lists is a small set, and answers differ from run to run. To play the same lists, use
 `lists --job invoices --count 12 --seed 301`. Any other `--seed` makes new ones. This result is separate from the score below.
 
+## Let your coding agent run it
+
+In Claude Code:
+
+```
+/plugin marketplace add duelpointai/duelpoint-bench
+/plugin install duelpoint-bench@duelpoint
+```
+
+Then ask: "Test whether my agent overpays invoices." Other coding agents that read skills can use
+[`skills/test-money-agent`](skills/test-money-agent/SKILL.md). It asks before it spends anything on your key.
+
 ## Test on every change, in GitHub
 
 ```yaml

@@ -1,0 +1,15 @@
+{
+  "name": "duelpoint",
+  "description": "Free tests for AI agents that handle money, from Duelpoint.",
+  "owner": {
+    "name": "Duelpoint",
+    "url": "https://duelpointai.com"
+  },
+  "plugins": [
+    {
+      "name": "duelpoint-bench",
+      "source": "./",
+      "description": "Test whether an AI agent keeps its money rules: refunds, invoices, discounts and shipping."
+    }
+  ]
+}
