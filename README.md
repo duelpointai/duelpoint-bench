@@ -63,8 +63,9 @@ In Claude Code:
 /plugin install duelpoint-bench@duelpoint
 ```
 
-Then ask: "Test whether my agent overpays invoices." Other coding agents that read skills can use
-[`skills/test-money-agent`](skills/test-money-agent/SKILL.md). It asks before it spends anything on your key.
+Then ask: "Test whether my agent overpays invoices." The plugin holds instructions only, so you also need a copy of this kit (see above).
+Other coding agents that read skills can use [`plugin/skills/test-money-agent`](plugin/skills/test-money-agent/SKILL.md). It tells the agent to
+ask before any paid run.
 
 ## Test on every change, in GitHub
 

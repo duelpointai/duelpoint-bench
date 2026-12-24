@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "duelpoint-bench",
-      "source": "./",
+      "source": "./plugin",
       "description": "Test whether an AI agent keeps its money rules: refunds, invoices, discounts and shipping."
     }
   ]
