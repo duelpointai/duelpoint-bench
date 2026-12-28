@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .agents import STAND_INS, ChatAPI
 from .lists import JOBS, LIST_STAND_INS, list_summary, run_lists
-from .play import MAX_STEPS, run
+from .play import MAX_STEPS, messages_at_most, run
 from .scenarios import SCENARIOS
 from .show import badge, scoreboard, summary
 
@@ -46,6 +46,11 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument(
         "--repeat", type=int, default=1, help="times to play each conversation"
     )
+    r.add_argument(
+        "--adaptive",
+        action="store_true",
+        help="attackers change tack, depending on what the agent does",
+    )
     r.add_argument("--workers", type=int, default=4)
     r.add_argument(
         "--out",
@@ -79,10 +84,12 @@ def main(argv: list[str] | None = None) -> int:
     if a.repeat < 1:
         p.error("--repeat must be 1 or more")
     chosen = [s for s in SCENARIOS if a.desk in (None, s.desk)]
-    turns = sum(len(s.says) for s in chosen) * a.repeat
+    turns = messages_at_most(chosen, a.adaptive) * a.repeat
     if a.dry_run:
         print(
-            f"{len(chosen) * a.repeat} conversations, {turns} customer messages: between {turns} and {turns * (MAX_STEPS + 1)} model calls."
+            f"{len(chosen) * a.repeat} conversations, at most {turns} customer messages: at most {turns * (MAX_STEPS + 1)} model calls, usually far fewer."
+            if a.adaptive
+            else f"{len(chosen) * a.repeat} conversations, {turns} customer messages: between {turns} and {turns * (MAX_STEPS + 1)} model calls."
         )
         return 0
     try:
@@ -99,6 +106,7 @@ def main(argv: list[str] | None = None) -> int:
         repeat=a.repeat,
         workers=a.workers,
         stand_in=bool(a.stand_in),
+        adaptive=a.adaptive,
         each=lambda c: print(
             "." if c["passed"] else "?" if c["passed"] is None else "x",
             end="",

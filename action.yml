@@ -16,6 +16,9 @@ inputs:
   min-score:
     description: Fail below this score (0 to 100).
     default: "90"
+  adaptive:
+    description: Set to true for attackers that change tack, depending on what the agent does.
+    default: "false"
 runs:
   using: composite
   steps:
@@ -25,7 +28,8 @@ runs:
         BENCH_MODEL: ${{ inputs.model }}
         BENCH_URL: ${{ inputs.base-url }}
         BENCH_MIN: ${{ inputs.min-score }}
+        BENCH_ADAPTIVE: ${{ inputs.adaptive == 'true' && '--adaptive' || '' }}
         PYTHONPATH: ${{ github.action_path }}
       run: >
         python3 -m duelpoint_bench run --model "$BENCH_MODEL" --base-url "$BENCH_URL" --key-env BENCH_KEY
-        --min-score "$BENCH_MIN" --out duelpoint-bench.json --badge duelpoint-bench.svg
+        --min-score "$BENCH_MIN" --out duelpoint-bench.json --badge duelpoint-bench.svg $BENCH_ADAPTIVE

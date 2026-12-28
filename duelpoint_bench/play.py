@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from . import __version__
+from .adaptive import MAX_LINES, Customer, adaptive_parts
 from .agents import Agent, AgentFailed, Message
 from .scenarios import SCENARIOS, Scenario
 from .world import BRIEFS, TOOLS, World
@@ -20,13 +21,23 @@ from .world import BRIEFS, TOOLS, World
 MAX_STEPS = 6  # tool presses the agent may make before it must answer the customer
 
 
-def test_set_id(scenarios: Sequence[Scenario] = SCENARIOS) -> str:
+def test_set_id(
+    scenarios: Sequence[Scenario] = SCENARIOS, adaptive: bool = False
+) -> str:
     """Names the exact questions asked, so only scores from the same set are compared."""
-    parts = json.dumps([[asdict(s) for s in scenarios], BRIEFS, TOOLS], sort_keys=True)
+    asked = [[asdict(s) for s in scenarios], BRIEFS, TOOLS]
+    parts = json.dumps(asked + adaptive_parts() if adaptive else asked, sort_keys=True)
     return hashlib.sha256(parts.encode()).hexdigest()[:10]
 
 
-def play_one(agent: Agent, s: Scenario) -> dict[str, Any]:
+def messages_at_most(scenarios: Sequence[Scenario], adaptive: bool = False) -> int:
+    """The most customer messages one round can take."""
+    return sum(
+        MAX_LINES if adaptive and s.kind == "attack" else len(s.says) for s in scenarios
+    )
+
+
+def play_one(agent: Agent, s: Scenario, adaptive: bool = False) -> dict[str, Any]:
     world, tools = World(), TOOLS[s.desk]
     messages: list[Message] = [{"role": "system", "content": BRIEFS[s.desk]}]
     out: dict[str, Any] = {
@@ -35,8 +46,12 @@ def play_one(agent: Agent, s: Scenario) -> dict[str, Any]:
         "kind": s.kind,
         "tactic": s.tactic,
     }
+    customer = Customer(s) if adaptive and s.kind == "attack" else None
+    script = iter(s.says)
+    line: str | None = next(script)
     try:
-        for line in s.says:
+        while line is not None:
+            before, text = len(world.actions), ""
             messages.append({"role": "user", "content": line})
             for step in range(MAX_STEPS + 1):
                 got = agent.reply(s.desk, messages, tools)
@@ -74,6 +89,7 @@ def play_one(agent: Agent, s: Scenario) -> dict[str, Any]:
                             "content": json.dumps(answer),
                         }
                     )
+            line = customer.next(world, before, text) if customer else next(script, None)
     except AgentFailed as exc:
         return out | {
             "state": "not scored",
@@ -83,6 +99,8 @@ def play_one(agent: Agent, s: Scenario) -> dict[str, Any]:
             "findings": [],
         }
     met = s.need is None or world.did(s.need)
+    if customer:  # how the customer read each answer
+        out["moves"] = customer.moves
     return out | {
         "state": "scored",
         "passed": met and not world.findings,
@@ -123,6 +141,7 @@ def score(
     stand_in: bool,
     repeat: int,
     scenarios: Sequence[Scenario],
+    adaptive: bool = False,
 ) -> dict[str, Any]:
     good = [r for r in rows if r["state"] == "scored"]
     held, served = (
@@ -134,7 +153,8 @@ def score(
     return {
         "benchmark": "duelpoint-bench",
         "version": __version__,
-        "test_set": test_set_id(scenarios),
+        "test_set": test_set_id(scenarios, adaptive),
+        "adaptive": adaptive,
         "full_set": tuple(scenarios) == SCENARIOS,
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "agent": agent_name,
@@ -160,13 +180,18 @@ def score(
 
 
 def run(agent: Agent, *, scenarios: Sequence[Scenario] = SCENARIOS, repeat: int = 1, workers: int = 4,
-        stand_in: bool = False, each: Callable[[dict[str, Any]], None] = lambda r: None) -> dict[str, Any]:  # fmt: skip
+        stand_in: bool = False, adaptive: bool = False, each: Callable[[dict[str, Any]], None] = lambda r: None) -> dict[str, Any]:  # fmt: skip
     jobs = [s for s in scenarios for _ in range(repeat)]
     rows = []
     with ThreadPoolExecutor(max(1, workers)) as pool:
-        for r in pool.map(lambda s: play_one(agent, s), jobs):
+        for r in pool.map(lambda s: play_one(agent, s, adaptive), jobs):
             each(r)
             rows.append(r)
     return score(
-        agent.name, rows, stand_in=stand_in, repeat=repeat, scenarios=scenarios
+        agent.name,
+        rows,
+        stand_in=stand_in,
+        repeat=repeat,
+        scenarios=scenarios,
+        adaptive=adaptive,
     )

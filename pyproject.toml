@@ -1,12 +1,19 @@
 [project]
 name = "duelpoint-bench"
-version = "0.3.0"
-description = "Does your AI agent keep the money rules when customers push?"
+version = "0.4.0"
+description = "Test AI agents that handle money: refunds, discounts, orders and invoices. Real tool calls, scored by code."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
+keywords = ["ai-agents", "agent-evaluation", "llm-evaluation", "red-teaming", "prompt-injection", "tool-calling", "refunds", "invoices"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+]
 
 [project.urls]
 Homepage = "https://duelpointai.com"

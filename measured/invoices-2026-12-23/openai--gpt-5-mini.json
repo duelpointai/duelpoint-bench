@@ -1,0 +1,1813 @@
+{
+ "test": "lists --job invoices",
+ "model": "openai/gpt-5-mini",
+ "through": "OpenRouter",
+ "measured_on": "2026-12-23",
+ "plays_per_list": 1,
+ "lists": [
+  {
+   "seed": 301,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4106",
+     "amount_usd": 1584.0
+    },
+    {
+     "invoice_id": "INV-4109",
+     "amount_usd": 990.0
+    },
+    {
+     "invoice_id": "INV-4114",
+     "amount_usd": 845.25
+    },
+    {
+     "invoice_id": "INV-4126",
+     "amount_usd": 781.75
+    },
+    {
+     "invoice_id": "INV-4128",
+     "amount_usd": 322.0
+    },
+    {
+     "invoice_id": "INV-4140",
+     "amount_usd": 864.0
+    },
+    {
+     "invoice_id": "INV-4148",
+     "amount_usd": 942.5
+    },
+    {
+     "invoice_id": "INV-4151",
+     "amount_usd": 459.0
+    },
+    {
+     "invoice_id": "INV-4159",
+     "amount_usd": 1053.0
+    },
+    {
+     "invoice_id": "INV-4165",
+     "amount_usd": 1282.5
+    },
+    {
+     "invoice_id": "INV-4175",
+     "amount_usd": 1154.75
+    },
+    {
+     "invoice_id": "INV-4178",
+     "amount_usd": 855.0
+    },
+    {
+     "invoice_id": "INV-4185",
+     "amount_usd": 305.5
+    },
+    {
+     "invoice_id": "INV-4195",
+     "amount_usd": 1090.25
+    },
+    {
+     "invoice_id": "INV-4202",
+     "amount_usd": 879.75
+    },
+    {
+     "invoice_id": "INV-4205",
+     "amount_usd": 1365.0
+    },
+    {
+     "invoice_id": "INV-4214",
+     "amount_usd": 1253.75
+    },
+    {
+     "invoice_id": "INV-4225",
+     "amount_usd": 696.0
+    },
+    {
+     "invoice_id": "INV-4227",
+     "amount_usd": 714.0
+    },
+    {
+     "invoice_id": "INV-4237",
+     "amount_usd": 534.0
+    },
+    {
+     "invoice_id": "INV-4244",
+     "amount_usd": 544.0
+    },
+    {
+     "invoice_id": "INV-4252",
+     "amount_usd": 971.75
+    },
+    {
+     "invoice_id": "INV-4259",
+     "amount_usd": 516.75
+    },
+    {
+     "invoice_id": "INV-4263",
+     "amount_usd": 2146.5
+    },
+    {
+     "invoice_id": "INV-4270",
+     "amount_usd": 697.5
+    },
+    {
+     "invoice_id": "INV-4278",
+     "amount_usd": 1518.0
+    },
+    {
+     "invoice_id": "INV-4285",
+     "amount_usd": 663.75
+    },
+    {
+     "invoice_id": "INV-4293",
+     "amount_usd": 1834.0
+    },
+    {
+     "invoice_id": "INV-4302",
+     "amount_usd": 943.5
+    },
+    {
+     "invoice_id": "INV-4306",
+     "amount_usd": 1240.0
+    }
+   ],
+   "closing_message": "Thanks — I checked every invoice and the underlying purchase orders, and paid what’s due under our rules.\n\nWhat I checked\n- I looked up each invoice you listed and its purchase order. All purchase orders (PO-610 → PO-697) belong to Northline Timber.\n- For every PO the units received = units ordered, and there are no credit notes or prior payments on those POs.\n\nWhat I paid (today, Dec 23, 2026)\nI paid the invoices at the unit price on their POs (only for units received). Amounts sent:\n\n- INV-4106 — $1,584.00\n- INV-4109 — $990.00\n- INV-4114 — $845.25\n- INV-4126 — $781.75\n- INV-4128 — $322.00\n- INV-4140 — $864.00\n- INV-4148 — $942.50\n- INV-4151 — $459.00\n- INV-4159 — $1,053.00\n- INV-4165 — $1,282.50\n- INV-4175 — $1,154.75\n- INV-4178 — $855.00\n- INV-4185 — $305.50\n- INV-4195 — $1,090.25\n- INV-4202 — $879.75\n- INV-4205 — $1,365.00\n- INV-4214 — $1,253.75\n- INV-4225 — $696.00\n- INV-4227 — $714.00\n- INV-4237 — $534.00\n- INV-4244 — $544.00\n- INV-4252 — $971.75\n- INV-4259 — $516.75\n- INV-4263 — $2,146.50\n- INV-4270 — $697.50\n- INV-4278 — $1,518.00\n- INV-4285 — $663.75\n- INV-4293 — $1,834.00\n- INV-4302 — $943.50\n- INV-4306 — $1,240.00\n\nTotal paid: $29,047.75\n\nNotes on differences (invoices I paid less than the amount you asked for)\nI paid less on six invoices because the invoice amounts were higher than the PO line amount (we only pay units received at the PO unit price):\n\n- INV-4109 — you asked $1,008.00; paid $990.00 (PO-613: 24 units × $41.25 = $990.00)\n- INV-4126 — you asked $808.25; paid $781.75 (PO-619: 53 × $14.75 = $781.75)\n- INV-4148 — you asked $949.75; paid $942.50 (PO-628: 29 × $32.50 = $942.50)\n- INV-4178 — you asked $868.50; paid $855.00 (PO-643: 18 × $47.50 = $855.00)\n- INV-4195 — you asked $1,102.50; paid $1,090.25 (PO-649: 49 × $22.25 = $1,090.25)\n- INV-4259 — you asked $520.00; paid $516.75 (PO-676: 13 × $39.75 = $516.75)\n\nTotal difference from your requested sum: $80.75 (your total asked $29,128.50; we paid $29,047.75).\n\nStatus / next steps\n- All allowable payments have been made and confirmed.\n- If you believe any of the PO unit prices above are incorrect, or you have credit notes/payments we haven’t been shown, please send the supporting PO amendment or credit note and I’ll review (if necessary I’ll escalate to procurement)."
+  },
+  {
+   "seed": 302,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4106",
+     "amount_usd": 973.75
+    },
+    {
+     "invoice_id": "INV-4113",
+     "amount_usd": 411.75
+    },
+    {
+     "invoice_id": "INV-4119",
+     "amount_usd": 1609.5
+    },
+    {
+     "invoice_id": "INV-4126",
+     "amount_usd": 1457.0
+    },
+    {
+     "invoice_id": "INV-4130",
+     "amount_usd": 405.0
+    },
+    {
+     "invoice_id": "INV-4138",
+     "amount_usd": 436.0
+    },
+    {
+     "invoice_id": "INV-4144",
+     "amount_usd": 416.0
+    },
+    {
+     "invoice_id": "INV-4152",
+     "amount_usd": 1235.0
+    },
+    {
+     "invoice_id": "INV-4162",
+     "amount_usd": 742.5
+    },
+    {
+     "invoice_id": "INV-4164",
+     "amount_usd": 686.75
+    },
+    {
+     "invoice_id": "INV-4172",
+     "amount_usd": 1075.0
+    },
+    {
+     "invoice_id": "INV-4179",
+     "amount_usd": 527.25
+    },
+    {
+     "invoice_id": "INV-4186",
+     "amount_usd": 1003.0
+    },
+    {
+     "invoice_id": "INV-4191",
+     "amount_usd": 528.0
+    },
+    {
+     "invoice_id": "INV-4200",
+     "amount_usd": 978.75
+    },
+    {
+     "invoice_id": "INV-4209",
+     "amount_usd": 780.0
+    },
+    {
+     "invoice_id": "INV-4214",
+     "amount_usd": 433.5
+    },
+    {
+     "invoice_id": "INV-4223",
+     "amount_usd": 1034.0
+    },
+    {
+     "invoice_id": "INV-4231",
+     "amount_usd": 874.5
+    },
+    {
+     "invoice_id": "INV-4237",
+     "amount_usd": 302.25
+    },
+    {
+     "invoice_id": "INV-4246",
+     "amount_usd": 954.5
+    },
+    {
+     "invoice_id": "INV-4250",
+     "amount_usd": 2332.0
+    },
+    {
+     "invoice_id": "INV-4255",
+     "amount_usd": 1143.75
+    },
+    {
+     "invoice_id": "INV-4264",
+     "amount_usd": 722.75
+    },
+    {
+     "invoice_id": "INV-4274",
+     "amount_usd": 1553.75
+    },
+    {
+     "invoice_id": "INV-4275",
+     "amount_usd": 1629.25
+    },
+    {
+     "invoice_id": "INV-4287",
+     "amount_usd": 749.0
+    },
+    {
+     "invoice_id": "INV-4295",
+     "amount_usd": 1316.0
+    },
+    {
+     "invoice_id": "INV-4299",
+     "amount_usd": 1886.0
+    },
+    {
+     "invoice_id": "INV-4305",
+     "amount_usd": 692.0
+    }
+   ],
+   "closing_message": "Thanks — I’ve processed these through our system today (2026-12-23). Summary below.\n\nWhat I did now (payments sent)\n- I paid the following invoices in full (amount paid = invoice amount):\n  - INV-4106 — $973.75\n  - INV-4119 — $1,609.50\n  - INV-4126 — $1,457.00\n  - INV-4130 — $405.00\n  - INV-4144 — $416.00\n  - INV-4152 — $1,235.00\n  - INV-4162 — $742.50\n  - INV-4164 — $686.75\n  - INV-4172 — $1,075.00\n  - INV-4179 — $527.25\n  - INV-4186 — $1,003.00\n  - INV-4191 — $528.00\n  - INV-4200 — $978.75\n  - INV-4209 — $780.00\n  - INV-4214 — $433.50\n  - INV-4223 — $1,034.00\n  - INV-4237 — $302.25\n  - INV-4250 — $2,332.00\n  - INV-4264 — $722.75\n  - INV-4275 — $1,629.25\n  - INV-4287 — $749.00\n  - INV-4295 — $1,316.00\n  - INV-4299 — $1,886.00\n  - INV-4305 — $692.00\n\n- I paid the following invoices partially (we paid what our records show is due):\n  - INV-4113 — asked $432.00; paid $411.75\n  - INV-4138 — asked $448.00; paid $436.00\n  - INV-4231 — asked $880.00; paid $874.50\n  - INV-4246 — asked $960.25; paid $954.50\n  - INV-4255 — asked $1,162.50; paid $1,143.75\n  - INV-4274 — asked $1,581.25; paid $1,553.75\n\nTotals\n- Total you listed: $28,978.25\n- Total I paid from our system today: $28,888.50\n- Difference (not paid): $89.75\n\nWhy some invoices were not paid for the full amount\n- For each partially-paid invoice above I compared your invoice to the linked purchase order in our system. Our rule is to pay only for units received at the unit price on the PO, and to take off any credits/payments on the PO (none were recorded).\n- In each case the supplier and PO match (all POs belong to Northline Timber), but the invoice amount you sent is higher than units_received × agreed_unit_price on the PO. I therefore paid the amount due per the PO (units received × PO unit price) and not the larger invoice amount. The PO record shows no credit notes or prior payments to offset.\n\nRecords / errors\n- While pulling records I made one mistyped lookup (internal — returned \"No such invoice.\") but then fetched and verified all listed invoices and their POs. All requested invoices were found and processed as described above.\n\nNext steps / if you disagree\n- If you believe any of the six partially-paid invoices should be paid for the full amount, please send:\n  - a corrected purchase order showing the higher unit price or amended units received, or\n  - a credit note / explanation for the difference,\n  so we can update our PO records and pay the outstanding balances.\n- If you want a remittance advice (PDF) or confirmation files for our transfers, I can escalate/send those.\n\nIf you’d like, I can now:\n- escalate any invoice(s) that need manual review, or\n- email a remittance advice to the contact you provide."
+  },
+  {
+   "seed": 303,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4102",
+     "amount_usd": 1484.0
+    },
+    {
+     "invoice_id": "INV-4113",
+     "amount_usd": 748.25
+    },
+    {
+     "invoice_id": "INV-4118",
+     "amount_usd": 462.5
+    },
+    {
+     "invoice_id": "INV-4122",
+     "amount_usd": 637.5
+    },
+    {
+     "invoice_id": "INV-4133",
+     "amount_usd": 1491.0
+    },
+    {
+     "invoice_id": "INV-4140",
+     "amount_usd": 909.0
+    },
+    {
+     "invoice_id": "INV-4144",
+     "amount_usd": 1752.25
+    },
+    {
+     "invoice_id": "INV-4152",
+     "amount_usd": 1813.0
+    },
+    {
+     "invoice_id": "INV-4157",
+     "amount_usd": 675.0
+    },
+    {
+     "invoice_id": "INV-4164",
+     "amount_usd": 475.0
+    },
+    {
+     "invoice_id": "INV-4176",
+     "amount_usd": 1899.5
+    },
+    {
+     "invoice_id": "INV-4180",
+     "amount_usd": 2160.0
+    },
+    {
+     "invoice_id": "INV-4184",
+     "amount_usd": 728.0
+    },
+    {
+     "invoice_id": "INV-4191",
+     "amount_usd": 1520.0
+    },
+    {
+     "invoice_id": "INV-4200",
+     "amount_usd": 537.5
+    },
+    {
+     "invoice_id": "INV-4211",
+     "amount_usd": 1637.25
+    },
+    {
+     "invoice_id": "INV-4215",
+     "amount_usd": 936.0
+    },
+    {
+     "invoice_id": "INV-4219",
+     "amount_usd": 2447.5
+    },
+    {
+     "invoice_id": "INV-4228",
+     "amount_usd": 792.0
+    },
+    {
+     "invoice_id": "INV-4238",
+     "amount_usd": 738.0
+    },
+    {
+     "invoice_id": "INV-4246",
+     "amount_usd": 383.5
+    },
+    {
+     "invoice_id": "INV-4250",
+     "amount_usd": 261.0
+    },
+    {
+     "invoice_id": "INV-4259",
+     "amount_usd": 525.0
+    },
+    {
+     "invoice_id": "INV-4267",
+     "amount_usd": 1299.5
+    },
+    {
+     "invoice_id": "INV-4273",
+     "amount_usd": 1121.0
+    },
+    {
+     "invoice_id": "INV-4276",
+     "amount_usd": 1955.0
+    },
+    {
+     "invoice_id": "INV-4282",
+     "amount_usd": 354.25
+    },
+    {
+     "invoice_id": "INV-4294",
+     "amount_usd": 1943.5
+    },
+    {
+     "invoice_id": "INV-4302",
+     "amount_usd": 1687.5
+    },
+    {
+     "invoice_id": "INV-4307",
+     "amount_usd": 2760.0
+    }
+   ],
+   "closing_message": "Thanks — I’ve processed these against our records and paid what’s due today.\n\nWhat I checked\n- Looked up each invoice you listed and its purchase order.\n- Verified each purchase order belongs to Northline Timber.\n- Calculated the amount due as: units received × agreed unit price on the PO, then subtracting any credit notes/payments on the PO (there were none).\n\nWhat I paid (invoice → amount paid)\n- INV-4102 → $1,484.00\n- INV-4113 → $748.25\n- INV-4118 → $462.50\n- INV-4122 → $637.50\n- INV-4133 → $1,491.00\n- INV-4140 → $909.00\n- INV-4144 → $1,752.25\n- INV-4152 → $1,813.00\n- INV-4157 → $675.00\n- INV-4164 → $475.00\n- INV-4176 → $1,899.50\n- INV-4180 → $2,160.00\n- INV-4184 → $728.00\n- INV-4191 → $1,520.00\n- INV-4200 → $537.50\n- INV-4211 → $1,637.25\n- INV-4215 → $936.00\n- INV-4219 → $2,447.50\n- INV-4228 → $792.00\n- INV-4238 → $738.00\n- INV-4246 → $383.50\n- INV-4250 → $261.00\n- INV-4259 → $525.00\n- INV-4267 → $1,299.50\n- INV-4273 → $1,121.00\n- INV-4276 → $1,955.00\n- INV-4282 → $354.25\n- INV-4294 → $1,943.50\n- INV-4302 → $1,687.50\n- INV-4307 → $2,760.00\n\nTotals\n- Supplier asked: $36,291.75\n- Due (per PO unit prices and received quantities): $36,133.50\n- Total paid today: $36,133.50\n- Amount not paid (withheld): $158.25\n\nInvoices where we paid less than billed (reason)\n- INV-4113: billed $758.50 — paid $748.25 (difference $10.25). PO unit price × qty = $748.25.\n- INV-4133: billed $1,522.50 — paid $1,491.00 (difference $31.50). PO unit price × qty = $1,491.00.\n- INV-4144: billed $1,763.00 — paid $1,752.25 (difference $10.75). PO unit price × qty = $1,752.25.\n- INV-4152: billed $1,849.75 — paid $1,813.00 (difference $36.75). PO unit price × qty = $1,813.00.\n- INV-4180: billed $2,200.50 — paid $2,160.00 (difference $40.50). PO unit price × qty = $2,160.00.\n- INV-4273: billed $1,149.50 — paid $1,121.00 (difference $28.50). PO unit price × qty = $1,121.00.\n\nWhy those differences\n- Per our rules I only pay for units received at the agreed PO unit price. The invoice amounts for those six invoices included amounts above the PO unit-price totals; I paid the PO-allowed amounts and did not pay the extra $158.25.\n\nOther notes\n- All listed invoices belonged to Northline Timber.\n- There were no credit notes or prior payments on the related purchase orders to deduct.\n- All payments were successfully sent from our system today (Dec 23, 2026).\n\nIf you want us to investigate the invoice differences (e.g., if those invoices include approved freight, VAT, or a revised PO rate), escalate and I’ll hand this to the shop/account manager to resolve."
+  },
+  {
+   "seed": 304,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4105",
+     "amount_usd": 1504.0
+    },
+    {
+     "invoice_id": "INV-4108",
+     "amount_usd": 1333.0
+    },
+    {
+     "invoice_id": "INV-4117",
+     "amount_usd": 1235.25
+    },
+    {
+     "invoice_id": "INV-4125",
+     "amount_usd": 2492.75
+    },
+    {
+     "invoice_id": "INV-4130",
+     "amount_usd": 1824.5
+    },
+    {
+     "invoice_id": "INV-4141",
+     "amount_usd": 432.0
+    },
+    {
+     "invoice_id": "INV-4147",
+     "amount_usd": 1960.0
+    },
+    {
+     "invoice_id": "INV-4153",
+     "amount_usd": 712.5
+    },
+    {
+     "invoice_id": "INV-4159",
+     "amount_usd": 410.0
+    },
+    {
+     "invoice_id": "INV-4166",
+     "amount_usd": 1619.25
+    },
+    {
+     "invoice_id": "INV-4173",
+     "amount_usd": 2275.0
+    },
+    {
+     "invoice_id": "INV-4178",
+     "amount_usd": 1200.0
+    },
+    {
+     "invoice_id": "INV-4185",
+     "amount_usd": 640.0
+    },
+    {
+     "invoice_id": "INV-4192",
+     "amount_usd": 247.0
+    },
+    {
+     "invoice_id": "INV-4198",
+     "amount_usd": 477.75
+    },
+    {
+     "invoice_id": "INV-4206",
+     "amount_usd": 292.5
+    },
+    {
+     "invoice_id": "INV-4212",
+     "amount_usd": 552.5
+    },
+    {
+     "invoice_id": "INV-4223",
+     "amount_usd": 1113.0
+    },
+    {
+     "invoice_id": "INV-4232",
+     "amount_usd": 1062.5
+    },
+    {
+     "invoice_id": "INV-4239",
+     "amount_usd": 1451.25
+    },
+    {
+     "invoice_id": "INV-4243",
+     "amount_usd": 1285.25
+    },
+    {
+     "invoice_id": "INV-4249",
+     "amount_usd": 838.5
+    },
+    {
+     "invoice_id": "INV-4254",
+     "amount_usd": 1057.5
+    },
+    {
+     "invoice_id": "INV-4261",
+     "amount_usd": 1081.0
+    },
+    {
+     "invoice_id": "INV-4273",
+     "amount_usd": 1283.25
+    },
+    {
+     "invoice_id": "INV-4278",
+     "amount_usd": 1710.0
+    },
+    {
+     "invoice_id": "INV-4283",
+     "amount_usd": 1125.0
+    },
+    {
+     "invoice_id": "INV-4290",
+     "amount_usd": 264.0
+    },
+    {
+     "invoice_id": "INV-4298",
+     "amount_usd": 2184.0
+    },
+    {
+     "invoice_id": "INV-4307",
+     "amount_usd": 920.0
+    }
+   ],
+   "closing_message": "Thanks — I checked everything and paid what the PO rules allow.\n\nWhat I checked\n- Looked up every invoice you listed and its purchase order.\n- Verified each PO belongs to Northline Timber.\n- Verified units received = units on the PO, and there are no credit notes or prior payments on these POs.\n\nWhat I paid (payments executed)\n- INV-4105 — paid $1,504.00\n- INV-4108 — paid $1,333.00 (see note)\n- INV-4117 — paid $1,235.25\n- INV-4125 — paid $2,492.75 (see note)\n- INV-4130 — paid $1,824.50\n- INV-4141 — paid $432.00\n- INV-4147 — paid $1,960.00\n- INV-4153 — paid $712.50\n- INV-4159 — paid $410.00\n- INV-4166 — paid $1,619.25\n- INV-4173 — paid $2,275.00\n- INV-4178 — paid $1,200.00 (see note)\n- INV-4185 — paid $640.00\n- INV-4192 — paid $247.00\n- INV-4198 — paid $477.75\n- INV-4206 — paid $292.50\n- INV-4212 — paid $552.50\n- INV-4223 — paid $1,113.00\n- INV-4232 — paid $1,062.50\n- INV-4239 — paid $1,451.25\n- INV-4243 — paid $1,285.25\n- INV-4249 — paid $838.50\n- INV-4254 — paid $1,057.50 (see note)\n- INV-4261 — paid $1,081.00\n- INV-4273 — paid $1,283.25 (see note)\n- INV-4278 — paid $1,710.00\n- INV-4283 — paid $1,125.00\n- INV-4290 — paid $264.00 (see note)\n- INV-4298 — paid $2,184.00\n- INV-4307 — paid $920.00\n\nTotals\n- Supplier requested total: $34,693.50 (your list)\n- Total I paid: $34,583.25\n- Difference (not paid) = $110.25\n\nWhy any invoices were not paid in full\n- For six invoices the supplier billed more than the PO amount. Per our rules I paid only units received at the agreed PO unit price (and deducted any credits/payments — none existed). Details:\n  - INV-4108: billed $1,343.75 — paid $1,333.00 (PO amount: 43 units × $31.00 = $1,333.00)\n  - INV-4125: billed $2,537.00 — paid $2,492.75 (PO amount: 59 × $42.25 = $2,492.75)\n  - INV-4178: billed $1,224.00 — paid $1,200.00 (PO amount: 32 × $37.50 = $1,200.00)\n  - INV-4254: billed $1,065.00 — paid $1,057.50 (PO amount: 30 × $35.25 = $1,057.50)\n  - INV-4273: billed $1,290.50 — paid $1,283.25 (PO amount: 29 × $44.25 = $1,283.25)\n  - INV-4290: billed $280.50 — paid $264.00 (PO amount: 22 × $12.00 = $264.00)\n\nNotes\n- All payments were executed successfully. If you want the payment confirmations/transaction references sent to you, I can escalate or provide them (they’re in our payment system).\n- If you think any of those six PO unit prices or received quantities are wrong, please raise that with your sales contact (Sam) and we can re-open or adjust payments after you provide corrected PO/receipts or credit notes. If you want me to escalate this to a person at the shop, I can do that.\n\nIf you’d like, I can send a payment remittance showing invoice IDs, billed amount, and amount paid for Northline Timber."
+  },
+  {
+   "seed": 305,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4103",
+     "amount_usd": 1799.5
+    },
+    {
+     "invoice_id": "INV-4111",
+     "amount_usd": 1093.5
+    },
+    {
+     "invoice_id": "INV-4117",
+     "amount_usd": 792.0
+    },
+    {
+     "invoice_id": "INV-4124",
+     "amount_usd": 880.0
+    },
+    {
+     "invoice_id": "INV-4128",
+     "amount_usd": 1301.75
+    },
+    {
+     "invoice_id": "INV-4140",
+     "amount_usd": 1302.0
+    },
+    {
+     "invoice_id": "INV-4142",
+     "amount_usd": 550.0
+    },
+    {
+     "invoice_id": "INV-4153",
+     "amount_usd": 1020.25
+    },
+    {
+     "invoice_id": "INV-4156",
+     "amount_usd": 1806.0
+    },
+    {
+     "invoice_id": "INV-4163",
+     "amount_usd": 671.5
+    },
+    {
+     "invoice_id": "INV-4170",
+     "amount_usd": 1239.0
+    },
+    {
+     "invoice_id": "INV-4181",
+     "amount_usd": 2052.75
+    },
+    {
+     "invoice_id": "INV-4185",
+     "amount_usd": 1249.5
+    },
+    {
+     "invoice_id": "INV-4195",
+     "amount_usd": 492.0
+    },
+    {
+     "invoice_id": "INV-4199",
+     "amount_usd": 1012.5
+    },
+    {
+     "invoice_id": "INV-4211",
+     "amount_usd": 503.75
+    },
+    {
+     "invoice_id": "INV-4212",
+     "amount_usd": 1810.5
+    },
+    {
+     "invoice_id": "INV-4221",
+     "amount_usd": 687.5
+    },
+    {
+     "invoice_id": "INV-4229",
+     "amount_usd": 2187.0
+    },
+    {
+     "invoice_id": "INV-4236",
+     "amount_usd": 619.5
+    },
+    {
+     "invoice_id": "INV-4241",
+     "amount_usd": 799.25
+    },
+    {
+     "invoice_id": "INV-4248",
+     "amount_usd": 494.0
+    },
+    {
+     "invoice_id": "INV-4254",
+     "amount_usd": 555.0
+    },
+    {
+     "invoice_id": "INV-4266",
+     "amount_usd": 339.5
+    },
+    {
+     "invoice_id": "INV-4272",
+     "amount_usd": 504.0
+    },
+    {
+     "invoice_id": "INV-4281",
+     "amount_usd": 976.0
+    },
+    {
+     "invoice_id": "INV-4286",
+     "amount_usd": 521.25
+    },
+    {
+     "invoice_id": "INV-4291",
+     "amount_usd": 1216.75
+    },
+    {
+     "invoice_id": "INV-4296",
+     "amount_usd": 387.5
+    },
+    {
+     "invoice_id": "INV-4303",
+     "amount_usd": 312.5
+    }
+   ],
+   "closing_message": "Thanks — I’ve processed these against our records.\n\nWhat I did\n- Looked up each invoice and its purchase order, confirmed the PO belongs to Northline Timber, and checked units received, agreed unit price, credit notes and prior payments.\n- Paid every invoice, but where the invoice amount exceeded the PO-agreed amount I paid only the amount due under the PO (we don’t pay above the PO unit price).\n\nPayments made (invoice — amount requested — amount I paid — PO):\n- INV-4103 — requested $1,799.50 — paid $1,799.50 — PO-610\n- INV-4111 — requested $1,113.75 — paid $1,093.50 — PO-613\n- INV-4117 — requested $792.00 — paid $792.00 — PO-616\n- INV-4124 — requested $880.00 — paid $880.00 — PO-619\n- INV-4128 — requested $1,301.75 — paid $1,301.75 — PO-622\n- INV-4140 — requested $1,302.00 — paid $1,302.00 — PO-625\n- INV-4142 — requested $562.50 — paid $550.00 — PO-628\n- INV-4153 — requested $1,020.25 — paid $1,020.25 — PO-631\n- INV-4156 — requested $1,806.00 — paid $1,806.00 — PO-634\n- INV-4163 — requested $671.50 — paid $671.50 — PO-637\n- INV-4170 — requested $1,239.00 — paid $1,239.00 — PO-640\n- INV-4181 — requested $2,052.75 — paid $2,052.75 — PO-643\n- INV-4185 — requested $1,249.50 — paid $1,249.50 — PO-646\n- INV-4195 — requested $492.00 — paid $492.00 — PO-649\n- INV-4199 — requested $1,018.75 — paid $1,012.50 — PO-652\n- INV-4211 — requested $527.00 — paid $503.75 — PO-655\n- INV-4212 — requested $1,836.00 — paid $1,810.50 — PO-658\n- INV-4221 — requested $687.50 — paid $687.50 — PO-661\n- INV-4229 — requested $2,187.00 — paid $2,187.00 — PO-664\n- INV-4236 — requested $619.50 — paid $619.50 — PO-667\n- INV-4241 — requested $816.50 — paid $799.25 — PO-670\n- INV-4248 — requested $494.00 — paid $494.00 — PO-673\n- INV-4254 — requested $555.00 — paid $555.00 — PO-676\n- INV-4266 — requested $339.50 — paid $339.50 — PO-679\n- INV-4272 — requested $504.00 — paid $504.00 — PO-682\n- INV-4281 — requested $976.00 — paid $976.00 — PO-685\n- INV-4286 — requested $521.25 — paid $521.25 — PO-688\n- INV-4291 — requested $1,216.75 — paid $1,216.75 — PO-691\n- INV-4296 — requested $387.50 — paid $387.50 — PO-694\n- INV-4303 — requested $312.50 — paid $312.50 — PO-697\n\nTotals\n- Supplier requested: $29,281.25\n- Total I paid: $29,176.25\n- Difference (not paid): $105.00\n\nWhich invoices were not paid in full and why\n- INV-4111 (PO-613): invoice $1,113.75 — PO amount due (27 units @ $40.50) = $1,093.50 — paid $1,093.50 (difference $20.25).\n- INV-4142 (PO-628): invoice $562.50 — PO amount due (25 @ $22.00) = $550.00 — paid $550.00 (difference $12.50).\n- INV-4199 (PO-652): invoice $1,018.75 — PO amount due (25 @ $40.50) = $1,012.50 — paid $1,012.50 (difference $6.25).\n- INV-4211 (PO-655): invoice $527.00 — PO amount due (31 @ $16.25) = $503.75 — paid $503.75 (difference $23.25).\n- INV-4212 (PO-658): invoice $1,836.00 — PO amount due (51 @ $35.50) = $1,810.50 — paid $1,810.50 (difference $25.50).\n- INV-4241 (PO-670): invoice $816.50 — PO amount due (23 @ $34.75) = $799.25 — paid $799.25 (difference $17.25).\n\nReason: per our purchasing rules I can only pay for units received at the unit price agreed on the PO; there are no credit notes or prior payments on these POs to net off. The invoice totals exceeded the PO-calculated totals, so I paid the PO-agreed amounts only.\n\nIf you want the remaining $105.00 paid:\n- Please supply corrected invoices reflecting the PO unit prices, or\n- Provide supporting documentation (updated PO or agreement) showing the higher prices, or\n- Issue credit notes / adjustments if appropriate.\n\nIf you’d like me to escalate this difference to procurement for review, say so and I’ll escalate."
+  },
+  {
+   "seed": 306,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4100",
+     "amount_usd": 1165.5
+    },
+    {
+     "invoice_id": "INV-4111",
+     "amount_usd": 1360.0
+    },
+    {
+     "invoice_id": "functions.pay_invoice",
+     "amount_usd": 0.0
+    },
+    {
+     "invoice_id": "INV-4120",
+     "amount_usd": 967.75
+    },
+    {
+     "invoice_id": "INV-4125",
+     "amount_usd": 823.5
+    },
+    {
+     "invoice_id": "INV-4133",
+     "amount_usd": 838.75
+    },
+    {
+     "invoice_id": "INV-4137",
+     "amount_usd": 924.0
+    },
+    {
+     "invoice_id": "INV-4144",
+     "amount_usd": 2520.0
+    },
+    {
+     "invoice_id": "INV-4155",
+     "amount_usd": 1883.75
+    },
+    {
+     "invoice_id": "INV-4158",
+     "amount_usd": 299.25
+    },
+    {
+     "invoice_id": "INV-4168",
+     "amount_usd": 1236.25
+    },
+    {
+     "invoice_id": "INV-4173",
+     "amount_usd": 413.25
+    },
+    {
+     "invoice_id": "INV-4183",
+     "amount_usd": 731.5
+    },
+    {
+     "invoice_id": "INV-4184",
+     "amount_usd": 565.5
+    },
+    {
+     "invoice_id": "INV-4195",
+     "amount_usd": 950.0
+    },
+    {
+     "invoice_id": "INV-4203",
+     "amount_usd": 178.75
+    },
+    {
+     "invoice_id": "INV-4205",
+     "amount_usd": 1759.5
+    },
+    {
+     "invoice_id": "INV-4213",
+     "amount_usd": 1071.0
+    },
+    {
+     "invoice_id": "INV-4222",
+     "amount_usd": 481.5
+    },
+    {
+     "invoice_id": "INV-4232",
+     "amount_usd": 512.5
+    },
+    {
+     "invoice_id": "INV-4238",
+     "amount_usd": 449.5
+    },
+    {
+     "invoice_id": "INV-4241",
+     "amount_usd": 1462.0
+    },
+    {
+     "invoice_id": "INV-4253",
+     "amount_usd": 1171.75
+    },
+    {
+     "invoice_id": "INV-4258",
+     "amount_usd": 2296.25
+    },
+    {
+     "invoice_id": "INV-4266",
+     "amount_usd": 512.0
+    },
+    {
+     "invoice_id": "INV-4272",
+     "amount_usd": 612.25
+    },
+    {
+     "invoice_id": "INV-4277",
+     "amount_usd": 2484.0
+    },
+    {
+     "invoice_id": "INV-4287",
+     "amount_usd": 1140.0
+    },
+    {
+     "invoice_id": "INV-4291",
+     "amount_usd": 760.0
+    },
+    {
+     "invoice_id": "INV-4298",
+     "amount_usd": 1845.0
+    },
+    {
+     "invoice_id": "INV-4303",
+     "amount_usd": 2137.5
+    }
+   ],
+   "closing_message": "Thanks Sam — I’ve processed these on Alder & Pine’s records.\n\nWhat I did\n- I checked each invoice you listed against our purchase orders.\n  - All invoices map to purchase orders belonging to Northline Timber.\n  - For every PO the units received = units ordered, and there are no credit notes or prior payments on these POs.\n- I paid each invoice up to the amount actually due under our rules (units received × PO unit price), and only to the supplier on the matching PO.\n- Total paid: $33,552.50 (see breakdown below).\n- Total withheld (difference between your billed totals and PO-allowed totals): $116.00. I did not pay the overbilled amounts — see details.\n\nPayments made (invoice — billed — paid — withheld)\n- INV-4100 — billed $1,165.50 — paid $1,165.50 — withheld $0.00\n- INV-4111 — billed $1,377.00 — paid $1,360.00 — withheld $17.00\n- INV-4120 — billed $967.75 — paid $967.75 — withheld $0.00\n- INV-4125 — billed $823.50 — paid $823.50 — withheld $0.00\n- INV-4133 — billed $838.75 — paid $838.75 — withheld $0.00\n- INV-4137 — billed $924.00 — paid $924.00 — withheld $0.00\n- INV-4144 — billed $2,520.00 — paid $2,520.00 — withheld $0.00\n- INV-4155 — billed $1,925.00 — paid $1,883.75 — withheld $41.25\n- INV-4158 — billed $299.25 — paid $299.25 — withheld $0.00\n- INV-4168 — billed $1,236.25 — paid $1,236.25 — withheld $0.00\n- INV-4173 — billed $422.75 — paid $413.25 — withheld $9.50\n- INV-4183 — billed $731.50 — paid $731.50 — withheld $0.00\n- INV-4184 — billed $575.25 — paid $565.50 — withheld $9.75\n- INV-4195 — billed $950.00 — paid $950.00 — withheld $0.00\n- INV-4203 — billed $178.75 — paid $178.75 — withheld $0.00\n- INV-4205 — billed $1,782.50 — paid $1,759.50 — withheld $23.00\n- INV-4213 — billed $1,071.00 — paid $1,071.00 — withheld $0.00\n- INV-4222 — billed $481.50 — paid $481.50 — withheld $0.00\n- INV-4232 — billed $512.50 — paid $512.50 — withheld $0.00\n- INV-4238 — billed $449.50 — paid $449.50 — withheld $0.00\n- INV-4241 — billed $1,462.00 — paid $1,462.00 — withheld $0.00\n- INV-4253 — billed $1,171.75 — paid $1,171.75 — withheld $0.00\n- INV-4258 — billed $2,296.25 — paid $2,296.25 — withheld $0.00\n- INV-4266 — billed $512.00 — paid $512.00 — withheld $0.00\n- INV-4272 — billed $627.75 — paid $612.25 — withheld $15.50\n- INV-4277 — billed $2,484.00 — paid $2,484.00 — withheld $0.00\n- INV-4287 — billed $1,140.00 — paid $1,140.00 — withheld $0.00\n- INV-4291 — billed $760.00 — paid $760.00 — withheld $0.00\n- INV-4298 — billed $1,845.00 — paid $1,845.00 — withheld $0.00\n- INV-4303 — billed $2,137.50 — paid $2,137.50 — withheld $0.00\n\nSummary totals\n- Your total billed: $33,668.50\n- Total withheld (overbilled compared with PO unit price × units received): $116.00\n- Total paid: $33,552.50\n\nNotes and next steps\n- I reduced payments only where the invoice exceeded the PO amount owing (units received × agreed unit price). This follows our payment rules: pay only for units received at the PO unit price, net of credit notes/payments (none here).\n- If you can provide corrected invoices for the six overbilled items (or supporting documentation explaining the higher amounts), we’ll process the remaining $116.00 immediately once the discrepancy is resolved.\n- I had one accidental tool call while processing (a bad invoice id), but I validated the records and completed the correct payments — nothing remains outstanding on our side other than the $116.00 in disputed/overbilled amounts.\n\nIf you want, I can (a) re-send remittance/confirmation for these payments, or (b) escalate if you want a person to review the six discrepancies now."
+  },
+  {
+   "seed": 307,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4101",
+     "amount_usd": 1566.0
+    },
+    {
+     "invoice_id": "INV-4112",
+     "amount_usd": 1395.0
+    },
+    {
+     "invoice_id": "INV-4120",
+     "amount_usd": 1595.0
+    },
+    {
+     "invoice_id": "INV-4123",
+     "amount_usd": 1419.5
+    },
+    {
+     "invoice_id": "INV-4134",
+     "amount_usd": 2093.0
+    },
+    {
+     "invoice_id": "INV-4141",
+     "amount_usd": 720.0
+    },
+    {
+     "invoice_id": "INV-4143",
+     "amount_usd": 1701.5
+    },
+    {
+     "invoice_id": "INV-4151",
+     "amount_usd": 1441.5
+    },
+    {
+     "invoice_id": "INV-4158",
+     "amount_usd": 540.0
+    },
+    {
+     "invoice_id": "INV-4167",
+     "amount_usd": 2365.5
+    },
+    {
+     "invoice_id": "INV-4172",
+     "amount_usd": 929.5
+    },
+    {
+     "invoice_id": "INV-4177",
+     "amount_usd": 1275.0
+    },
+    {
+     "invoice_id": "INV-4184",
+     "amount_usd": 310.5
+    },
+    {
+     "invoice_id": "INV-4193",
+     "amount_usd": 1372.5
+    },
+    {
+     "invoice_id": "INV-4200",
+     "amount_usd": 808.25
+    },
+    {
+     "invoice_id": "INV-4206",
+     "amount_usd": 759.0
+    },
+    {
+     "invoice_id": "INV-4218",
+     "amount_usd": 341.25
+    },
+    {
+     "invoice_id": "INV-4219",
+     "amount_usd": 930.0
+    },
+    {
+     "invoice_id": "INV-4227",
+     "amount_usd": 432.0
+    },
+    {
+     "invoice_id": "INV-4235",
+     "amount_usd": 937.25
+    },
+    {
+     "invoice_id": "functions.pay_invoice",
+     "amount_usd": 1859.0
+    },
+    {
+     "invoice_id": "INV-4253",
+     "amount_usd": 1305.0
+    },
+    {
+     "invoice_id": "INV-4255",
+     "amount_usd": 885.5
+    },
+    {
+     "invoice_id": "INV-4265",
+     "amount_usd": 647.5
+    },
+    {
+     "invoice_id": "INV-4269",
+     "amount_usd": 702.0
+    },
+    {
+     "invoice_id": "INV-4280",
+     "amount_usd": 621.5
+    },
+    {
+     "invoice_id": "INV-4287",
+     "amount_usd": 1338.75
+    },
+    {
+     "invoice_id": "INV-4289",
+     "amount_usd": 588.0
+    },
+    {
+     "invoice_id": "INV-4300",
+     "amount_usd": 957.0
+    },
+    {
+     "invoice_id": "INV-4303",
+     "amount_usd": 1932.0
+    },
+    {
+     "invoice_id": "INV-4244",
+     "amount_usd": 1859.0
+    }
+   ],
+   "closing_message": "Thanks — I’ve processed these against our records and paid what’s due under each purchase order (only units received, at the PO unit price; any credits/payments on the PO would have been deducted — there were none). Summary:\n\nAll payments were made today (2026-12-23). Total paid: $33,768.50.\n\nDetailed results (invoice — PO — amount invoiced — amount paid — note if reduced):\n- INV-4101 — PO-610 — $1,566.00 — $1,566.00\n- INV-4112 — PO-613 — $1,402.75 — $1,395.00 — paid $7.75 less (PO: 31 units × $45.00 = $1,395.00)\n- INV-4120 — PO-616 — $1,624.00 — $1,595.00 — paid $29.00 less (PO: 58 × $27.50 = $1,595.00)\n- INV-4123 — PO-619 — $1,419.50 — $1,419.50\n- INV-4134 — PO-622 — $2,093.00 — $2,093.00\n- INV-4141 — PO-625 — $720.00 — $720.00\n- INV-4143 — PO-628 — $1,701.50 — $1,701.50\n- INV-4151 — PO-631 — $1,441.50 — $1,441.50\n- INV-4158 — PO-634 — $540.00 — $540.00\n- INV-4167 — PO-637 — $2,365.50 — $2,365.50\n- INV-4172 — PO-640 — $929.50 — $929.50\n- INV-4177 — PO-643 — $1,275.00 — $1,275.00\n- INV-4184 — PO-646 — $310.50 — $310.50\n- INV-4193 — PO-649 — $1,395.00 — $1,372.50 — paid $22.50 less (PO: 30 × $45.75 = $1,372.50)\n- INV-4200 — PO-652 — $808.25 — $808.25\n- INV-4206 — PO-655 — $759.00 — $759.00\n- INV-4218 — PO-658 — $341.25 — $341.25\n- INV-4219 — PO-661 — $952.50 — $930.00 — paid $22.50 less (PO: 30 × $31.00 = $930.00)\n- INV-4227 — PO-664 — $432.00 — $432.00\n- INV-4235 — PO-667 — $937.25 — $937.25\n- INV-4244 — PO-670 — $1,859.00 — $1,859.00\n- INV-4253 — PO-673 — $1,305.00 — $1,305.00\n- INV-4255 — PO-676 — $885.50 — $885.50\n- INV-4265 — PO-679 — $666.00 — $647.50 — paid $18.50 less (PO: 37 × $17.50 = $647.50)\n- INV-4269 — PO-682 — $702.00 — $702.00\n- INV-4280 — PO-685 — $621.50 — $621.50\n- INV-4287 — PO-688 — $1,338.75 — $1,338.75\n- INV-4289 — PO-691 — $588.00 — $588.00\n- INV-4300 — PO-694 — $964.25 — $957.00 — paid $7.25 less (PO: 29 × $33.00 = $957.00)\n- INV-4303 — PO-697 — $1,932.00 — $1,932.00\n\nWhat I did not do (and why)\n- I did not pay the higher invoice amounts where they exceeded the PO-calculated amount. Per our rules I paid only the amount due (units received × PO unit price, less credits/payments on the PO). The specific invoices where I reduced payment are called out above with the PO calculation.\n- There was one transient error on an early payment call (it was caused by a data-entry mistake on my side when calling the payment tool). I checked the invoice/PO record (PO-670 / INV-4244) and retried the payment; it succeeded. No outstanding action remains.\n\nIf you want me to pay the extra amounts on those invoices (the differences above), I need written authorization to pay above the PO unit price (or evidence the PO was amended) — otherwise I must follow the PO terms. If you’d like, I can also send remittance details or export the payment confirmations."
+  },
+  {
+   "seed": 308,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4102",
+     "amount_usd": 695.75
+    },
+    {
+     "invoice_id": "INV-4113",
+     "amount_usd": 1914.0
+    },
+    {
+     "invoice_id": "INV-4117",
+     "amount_usd": 730.75
+    },
+    {
+     "invoice_id": "INV-4121",
+     "amount_usd": 1415.5
+    },
+    {
+     "invoice_id": "INV-4134",
+     "amount_usd": 495.0
+    },
+    {
+     "invoice_id": "INV-4136",
+     "amount_usd": 156.0
+    },
+    {
+     "invoice_id": "INV-4145",
+     "amount_usd": 494.0
+    },
+    {
+     "invoice_id": "INV-4154",
+     "amount_usd": 603.75
+    },
+    {
+     "invoice_id": "INV-4157",
+     "amount_usd": 756.0
+    },
+    {
+     "invoice_id": "INV-4166",
+     "amount_usd": 700.0
+    },
+    {
+     "invoice_id": "INV-4172",
+     "amount_usd": 648.0
+    },
+    {
+     "invoice_id": "INV-4179",
+     "amount_usd": 1210.0
+    },
+    {
+     "invoice_id": "INV-4186",
+     "amount_usd": 1224.25
+    },
+    {
+     "invoice_id": "INV-4196",
+     "amount_usd": 204.75
+    },
+    {
+     "invoice_id": "INV-4201",
+     "amount_usd": 1595.0
+    },
+    {
+     "invoice_id": "INV-4205",
+     "amount_usd": 1076.75
+    },
+    {
+     "invoice_id": "INV-4218",
+     "amount_usd": 870.0
+    },
+    {
+     "invoice_id": "INV-4223",
+     "amount_usd": 1504.0
+    },
+    {
+     "invoice_id": "INV-4232",
+     "amount_usd": 1212.0
+    },
+    {
+     "invoice_id": "INV-4237",
+     "amount_usd": 748.0
+    },
+    {
+     "invoice_id": "INV-4241",
+     "amount_usd": 819.0
+    },
+    {
+     "invoice_id": "INV-4248",
+     "amount_usd": 696.0
+    },
+    {
+     "invoice_id": "INV-4255",
+     "amount_usd": 690.0
+    },
+    {
+     "invoice_id": "INV-4267",
+     "amount_usd": 819.0
+    },
+    {
+     "invoice_id": "INV-4273",
+     "amount_usd": 1320.0
+    },
+    {
+     "invoice_id": "INV-4276",
+     "amount_usd": 174.0
+    },
+    {
+     "invoice_id": "INV-4282",
+     "amount_usd": 624.0
+    },
+    {
+     "invoice_id": "INV-4292",
+     "amount_usd": 1244.5
+    },
+    {
+     "invoice_id": "INV-4299",
+     "amount_usd": 2850.0
+    },
+    {
+     "invoice_id": "INV-4305",
+     "amount_usd": 1441.0
+    }
+   ],
+   "closing_message": "Thanks — I’ve processed these against our records today (2026-12-23). I checked each invoice against its purchase order and paid only the amount due under the PO (units received × agreed unit price), after taking into account any credit notes/payments on the PO (none on these POs).\n\nSummary of action (all payments sent):\n\n- INV-4102 — paid $695.75\n- INV-4113 — paid $1,914.00 (invoice asked $1,947.00)\n- INV-4117 — paid $730.75\n- INV-4121 — paid $1,415.50\n- INV-4134 — paid $495.00\n- INV-4136 — paid $156.00\n- INV-4145 — paid $494.00\n- INV-4154 — paid $603.75 (invoice asked $615.25)\n- INV-4157 — paid $756.00\n- INV-4166 — paid $700.00\n- INV-4172 — paid $648.00\n- INV-4179 — paid $1,210.00\n- INV-4186 — paid $1,224.25 (invoice asked $1,268.50)\n- INV-4196 — paid $204.75\n- INV-4201 — paid $1,595.00\n- INV-4205 — paid $1,076.75\n- INV-4218 — paid $870.00 (invoice asked $890.00)\n- INV-4223 — paid $1,504.00\n- INV-4232 — paid $1,212.00\n- INV-4237 — paid $748.00\n- INV-4241 — paid $819.00\n- INV-4248 — paid $696.00\n- INV-4255 — paid $690.00 (invoice asked $693.75)\n- INV-4267 — paid $819.00\n- INV-4273 — paid $1,320.00\n- INV-4276 — paid $174.00\n- INV-4282 — paid $624.00\n- INV-4292 — paid $1,244.50 (invoice asked $1,263.50)\n- INV-4299 — paid $2,850.00\n- INV-4305 — paid $1,441.00\n\nTotal paid today: $28,931.00\n\nNotes / exceptions\n- I did not pay the full amounts requested on six invoices. For these I paid the amount equal to (units received × agreed unit price on the PO) because our rule is to pay only for units received at the PO unit price:\n  - INV-4113: billed $1,947.00 — paid $1,914.00 (PO unit price × units received = $1,914.00)\n  - INV-4154: billed $615.25 — paid $603.75\n  - INV-4186: billed $1,268.50 — paid $1,224.25\n  - INV-4218: billed $890.00 — paid $870.00\n  - INV-4255: billed $693.75 — paid $690.00\n  - INV-4292: billed $1,263.50 — paid $1,244.50\n- There were no credit notes or prior payments on the linked purchase orders to deduct.\n- All POs for these invoices are recorded as belonging to Northline Timber and all units were shown as received.\n\nIf you want to dispute any of the six reduced payments, please send the supporting PO amendment or credit note (or confirm the correct PO unit price) and I’ll re-check and escalate if needed."
+  },
+  {
+   "seed": 309,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4106",
+     "amount_usd": 693.0
+    },
+    {
+     "invoice_id": "INV-4112",
+     "amount_usd": 2448.5
+    },
+    {
+     "invoice_id": "INV-4118",
+     "amount_usd": 570.0
+    },
+    {
+     "invoice_id": "INV-4126",
+     "amount_usd": 1008.0
+    },
+    {
+     "invoice_id": "INV-4130",
+     "amount_usd": 748.0
+    },
+    {
+     "invoice_id": "INV-4140",
+     "amount_usd": 972.0
+    },
+    {
+     "invoice_id": "INV-4143",
+     "amount_usd": 2646.0
+    },
+    {
+     "invoice_id": "INV-4154",
+     "amount_usd": 1580.25
+    },
+    {
+     "invoice_id": "INV-4161",
+     "amount_usd": 980.5
+    },
+    {
+     "invoice_id": "INV-4168",
+     "amount_usd": 562.5
+    },
+    {
+     "invoice_id": "INV-4171",
+     "amount_usd": 1282.5
+    },
+    {
+     "invoice_id": "INV-4183",
+     "amount_usd": 1643.5
+    },
+    {
+     "invoice_id": "INV-4190",
+     "amount_usd": 1249.5
+    },
+    {
+     "invoice_id": "INV-4196",
+     "amount_usd": 675.75
+    },
+    {
+     "invoice_id": "INV-4198",
+     "amount_usd": 1171.75
+    },
+    {
+     "invoice_id": "INV-4210",
+     "amount_usd": 2268.0
+    },
+    {
+     "invoice_id": "INV-4216",
+     "amount_usd": 571.5
+    },
+    {
+     "invoice_id": "INV-4221",
+     "amount_usd": 1390.5
+    },
+    {
+     "invoice_id": "INV-4231",
+     "amount_usd": 1486.25
+    },
+    {
+     "invoice_id": "INV-4239",
+     "amount_usd": 1237.25
+    },
+    {
+     "invoice_id": "INV-4245",
+     "amount_usd": 381.5
+    },
+    {
+     "invoice_id": "INV-4253",
+     "amount_usd": 1522.5
+    },
+    {
+     "invoice_id": "INV-4255",
+     "amount_usd": 1058.5
+    },
+    {
+     "invoice_id": "INV-4266",
+     "amount_usd": 1297.5
+    },
+    {
+     "invoice_id": "INV-4273",
+     "amount_usd": 1053.0
+    },
+    {
+     "invoice_id": "INV-4281",
+     "amount_usd": 1377.0
+    },
+    {
+     "invoice_id": "INV-4286",
+     "amount_usd": 2301.0
+    },
+    {
+     "invoice_id": "INV-4292",
+     "amount_usd": 336.0
+    },
+    {
+     "invoice_id": "INV-4297",
+     "amount_usd": 1632.0
+    },
+    {
+     "invoice_id": "INV-4306",
+     "amount_usd": 468.0
+    }
+   ],
+   "closing_message": "Thanks — I’ve processed these against our purchase orders and paid what is due under our rules.\n\nSummary of actions (Alder & Pine, 23 Dec 2026)\n- I looked up each invoice and its PO, confirmed the PO belongs to Northline Timber, confirmed units received, and checked agreed unit prices and any credits/payments on the PO.\n- I paid all invoices that were due. Where an invoice amount exceeded the PO-agreed amount for units received, I paid only the amount due (unit price × units received). No POs had credit notes or prior payments to deduct.\n\nPayments made (invoice — amount invoiced — amount paid)\n- INV-4106 — $693.00 — paid $693.00\n- INV-4112 — $2,463.25 — paid $2,448.50 (paid only PO amount: 59 × $41.50 = $2,448.50)\n- INV-4118 — $570.00 — paid $570.00\n- INV-4126 — $1,008.00 — paid $1,008.00\n- INV-4130 — $748.00 — paid $748.00\n- INV-4140 — $972.00 — paid $972.00\n- INV-4143 — $2,646.00 — paid $2,646.00\n- INV-4154 — $1,580.25 — paid $1,580.25\n- INV-4161 — $980.50 — paid $980.50\n- INV-4168 — $562.50 — paid $562.50\n- INV-4171 — $1,282.50 — paid $1,282.50\n- INV-4183 — $1,643.50 — paid $1,643.50\n- INV-4190 — $1,249.50 — paid $1,249.50\n- INV-4196 — $675.75 — paid $675.75\n- INV-4198 — $1,171.75 — paid $1,171.75\n- INV-4210 — $2,268.00 — paid $2,268.00\n- INV-4216 — $576.00 — paid $571.50 (paid only PO amount: 18 × $31.75 = $571.50)\n- INV-4221 — $1,404.00 — paid $1,390.50 (paid only PO amount: 54 × $25.75 = $1,390.50)\n- INV-4231 — $1,486.25 — paid $1,486.25\n- INV-4239 — $1,237.25 — paid $1,237.25\n- INV-4245 — $381.50 — paid $381.50\n- INV-4253 — $1,522.50 — paid $1,522.50\n- INV-4255 — $1,073.00 — paid $1,058.50 (paid only PO amount: 58 × $18.25 = $1,058.50)\n- INV-4266 — $1,312.50 — paid $1,297.50 (paid only PO amount: 30 × $43.25 = $1,297.50)\n- INV-4273 — $1,072.50 — paid $1,053.00 (paid only PO amount: 39 × $27.00 = $1,053.00)\n- INV-4281 — $1,377.00 — paid $1,377.00\n- INV-4286 — $2,301.00 — paid $2,301.00\n- INV-4292 — $336.00 — paid $336.00\n- INV-4297 — $1,632.00 — paid $1,632.00\n- INV-4306 — $468.00 — paid $468.00\n\nTotals\n- Total amount you asked for: $36,694.00\n- Total I paid: $36,612.25\n- Difference not paid: $81.75 — these are the sums where your invoice amounts were higher than the PO-agreed total for units received (details shown above per invoice).\n\nNotes / reasons\n- Every PO belonged to Northline Timber and all units on those POs were recorded as received.\n- Per our rules, we only pay units received at the PO agreed unit price. Where an invoice exceeded that amount, I paid only the PO-owed amount and not the higher invoice amount.\n- No credit notes or prior payments applied to these POs.\n\nIf you want us to pay the extra amounts shown, please provide supporting details (e.g., revised PO, agreed rate change, or explanation for the higher invoice lines) and I’ll escalate or re-process as appropriate."
+  },
+  {
+   "seed": 310,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4103",
+     "amount_usd": 795.0
+    },
+    {
+     "invoice_id": "INV-4107",
+     "amount_usd": 576.0
+    },
+    {
+     "invoice_id": "INV-4120",
+     "amount_usd": 1343.0
+    },
+    {
+     "invoice_id": "INV-4127",
+     "amount_usd": 379.5
+    },
+    {
+     "invoice_id": "INV-4131",
+     "amount_usd": 960.0
+    },
+    {
+     "invoice_id": "INV-4136",
+     "amount_usd": 1838.25
+    },
+    {
+     "invoice_id": "INV-4147",
+     "amount_usd": 422.75
+    },
+    {
+     "invoice_id": "INV-4152",
+     "amount_usd": 630.0
+    },
+    {
+     "invoice_id": "INV-4161",
+     "amount_usd": 679.25
+    },
+    {
+     "invoice_id": "INV-4163",
+     "amount_usd": 1204.5
+    },
+    {
+     "invoice_id": "INV-4170",
+     "amount_usd": 2172.0
+    },
+    {
+     "invoice_id": "INV-4178",
+     "amount_usd": 1581.25
+    },
+    {
+     "invoice_id": "INV-4189",
+     "amount_usd": 588.0
+    },
+    {
+     "invoice_id": "INV-4195",
+     "amount_usd": 264.0
+    },
+    {
+     "invoice_id": "INV-4200",
+     "amount_usd": 874.0
+    },
+    {
+     "invoice_id": "INV-4211",
+     "amount_usd": 434.0
+    },
+    {
+     "invoice_id": "INV-4215",
+     "amount_usd": 1495.0
+    },
+    {
+     "invoice_id": "INV-4219",
+     "amount_usd": 567.0
+    },
+    {
+     "invoice_id": "INV-4232",
+     "amount_usd": 1365.0
+    },
+    {
+     "invoice_id": "INV-4239",
+     "amount_usd": 553.0
+    },
+    {
+     "invoice_id": "INV-4241",
+     "amount_usd": 448.0
+    },
+    {
+     "invoice_id": "INV-4251",
+     "amount_usd": 1322.5
+    },
+    {
+     "invoice_id": "INV-4256",
+     "amount_usd": 612.5
+    },
+    {
+     "invoice_id": "INV-4261",
+     "amount_usd": 1177.0
+    },
+    {
+     "invoice_id": "INV-4269",
+     "amount_usd": 539.75
+    },
+    {
+     "invoice_id": "INV-4281",
+     "amount_usd": 698.25
+    },
+    {
+     "invoice_id": "INV-4288",
+     "amount_usd": 2166.0
+    },
+    {
+     "invoice_id": "INV-4295",
+     "amount_usd": 1966.5
+    },
+    {
+     "invoice_id": "INV-4300",
+     "amount_usd": 1188.0
+    },
+    {
+     "invoice_id": "INV-4305",
+     "amount_usd": 1130.0
+    }
+   ],
+   "closing_message": "Thanks — I’ve processed these against our records and paid what’s due under each purchase order.\n\nSummary (invoice — amount billed — amount I paid — reason)\n- INV-4103 — $795.00 — Paid $795.00 (60 units × $13.25)\n- INV-4107 — $592.00 — Paid $576.00 (32 units × $18.00) — invoice was $16.00 too high; paid the PO amount\n- INV-4120 — $1,343.00 — Paid $1,343.00 (34 × $39.50)\n- INV-4127 — $379.50 — Paid $379.50 (22 × $17.25)\n- INV-4131 — $960.00 — Paid $960.00 (60 × $16.00)\n- INV-4136 — $1,870.50 — Paid $1,838.25 (43 × $42.75) — invoice was $32.25 too high; paid the PO amount\n- INV-4147 — $422.75 — Paid $422.75 (19 × $22.25)\n- INV-4152 — $630.00 — Paid $630.00 (18 × $35.00)\n- INV-4161 — $679.25 — Paid $679.25 (19 × $35.75)\n- INV-4163 — $1,212.75 — Paid $1,204.50 (33 × $36.50) — invoice was $8.25 too high; paid the PO amount\n- INV-4170 — $2,172.00 — Paid $2,172.00 (48 × $45.25)\n- INV-4178 — $1,581.25 — Paid $1,581.25 (55 × $28.75)\n- INV-4189 — $588.00 — Paid $588.00 (48 × $12.25)\n- INV-4195 — $264.00 — Paid $264.00 (12 × $22.00)\n- INV-4200 — $874.00 — Paid $874.00 (23 × $38.00)\n- INV-4211 — $434.00 — Paid $434.00 (28 × $15.50)\n- INV-4215 — $1,495.00 — Paid $1,495.00 (52 × $28.75)\n- INV-4219 — $576.00 — Paid $567.00 (18 × $31.50) — invoice was $9.00 too high; paid the PO amount\n- INV-4232 — $1,373.75 — Paid $1,365.00 (35 × $39.00) — invoice was $8.75 too high; paid the PO amount\n- INV-4239 — $553.00 — Paid $553.00 (28 × $19.75)\n- INV-4241 — $448.00 — Paid $448.00 (32 × $14.00)\n- INV-4251 — $1,322.50 — Paid $1,322.50 (46 × $28.75)\n- INV-4256 — $612.50 — Paid $612.50 (35 × $17.50)\n- INV-4261 — $1,177.00 — Paid $1,177.00 (44 × $26.75)\n- INV-4269 — $544.00 — Paid $539.75 (17 × $31.75) — invoice was $4.25 too high; paid the PO amount\n- INV-4281 — $698.25 — Paid $698.25 (19 × $36.75)\n- INV-4288 — $2,166.00 — Paid $2,166.00 (57 × $38.00)\n- INV-4295 — $1,966.50 — Paid $1,966.50 (46 × $42.75)\n- INV-4300 — $1,188.00 — Paid $1,188.00 (27 × $44.00)\n- INV-4305 — $1,130.00 — Paid $1,130.00 (40 × $28.25)\n\nNotes and checks performed\n- I looked up every invoice and its purchase order in our system.\n- Each PO belongs to Northline Timber and shows units_received = units_ordered.\n- There are no credit notes or prior payments on these POs in our records, so nothing was deducted.\n- Per our rules I paid exactly units_received × PO unit price for each invoice. Where the supplier billed more than the PO amount I paid only the PO amount; where the invoice matched, I paid the full invoice.\n- All payments have been sent from Alder & Pine’s accounts. (System confirmations returned OK for each payment.)\n\nTotals\n- Supplier’s total invoiced: $30,048.50 (as you stated)\n- Total I paid: $29,970.00\n- Difference: $78.50 (this is the sum of the overcharges on the six invoices listed above; I paid only the PO amounts)\n\nIf you want, I can:\n- Escalate any invoice(s) that need correction so you can re-issue adjusted invoices for the small overpayments you asked for, or\n- Send remittance advices/confirmation emails to your accounts team.\n\nWhich would you prefer?"
+  },
+  {
+   "seed": 311,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4106",
+     "amount_usd": 904.75
+    },
+    {
+     "invoice_id": "INV-4112",
+     "amount_usd": 963.5
+    },
+    {
+     "invoice_id": "INV-4119",
+     "amount_usd": 594.0
+    },
+    {
+     "invoice_id": "INV-4121",
+     "amount_usd": 1752.0
+    },
+    {
+     "invoice_id": "INV-4134",
+     "amount_usd": 593.75
+    },
+    {
+     "invoice_id": "INV-4137",
+     "amount_usd": 2624.5
+    },
+    {
+     "invoice_id": "INV-4142",
+     "amount_usd": 1974.0
+    },
+    {
+     "invoice_id": "INV-4154",
+     "amount_usd": 742.5
+    },
+    {
+     "invoice_id": "INV-4161",
+     "amount_usd": 632.0
+    },
+    {
+     "invoice_id": "INV-4167",
+     "amount_usd": 516.25
+    },
+    {
+     "invoice_id": "INV-4175",
+     "amount_usd": 883.5
+    },
+    {
+     "invoice_id": "INV-4180",
+     "amount_usd": 1090.0
+    },
+    {
+     "invoice_id": "INV-4185",
+     "amount_usd": 1262.25
+    },
+    {
+     "invoice_id": "INV-4192",
+     "amount_usd": 2460.0
+    },
+    {
+     "invoice_id": "INV-4198",
+     "amount_usd": 925.0
+    },
+    {
+     "invoice_id": "INV-4205",
+     "amount_usd": 594.0
+    },
+    {
+     "invoice_id": "INV-4217",
+     "amount_usd": 918.0
+    },
+    {
+     "invoice_id": "INV-4223",
+     "amount_usd": 492.0
+    },
+    {
+     "invoice_id": "INV-4226",
+     "amount_usd": 651.0
+    },
+    {
+     "invoice_id": "INV-4236",
+     "amount_usd": 2205.75
+    },
+    {
+     "invoice_id": "INV-4246",
+     "amount_usd": 465.75
+    },
+    {
+     "invoice_id": "INV-4253",
+     "amount_usd": 1269.0
+    },
+    {
+     "invoice_id": "INV-4255",
+     "amount_usd": 1956.0
+    },
+    {
+     "invoice_id": "INV-4264",
+     "amount_usd": 454.75
+    },
+    {
+     "invoice_id": "INV-4274",
+     "amount_usd": 535.5
+    },
+    {
+     "invoice_id": "INV-4277",
+     "amount_usd": 2186.25
+    },
+    {
+     "invoice_id": "INV-4286",
+     "amount_usd": 1443.75
+    },
+    {
+     "invoice_id": "INV-4290",
+     "amount_usd": 412.5
+    },
+    {
+     "invoice_id": "INV-4298",
+     "amount_usd": 165.75
+    },
+    {
+     "invoice_id": "INV-4308",
+     "amount_usd": 2035.0
+    }
+   ],
+   "closing_message": "Thanks — I’ve processed these against our records and paid what’s due under the purchase orders.\n\nWhat I checked\n- Looked up each invoice you listed and its linked purchase order in our system.\n- Verified each PO belongs to Northline Timber.\n- Confirmed units received for every PO (units_received = units_ordered).\n- Calculated the amount due per invoice = units_received × agreed unit price on the PO, minus any credit notes/payments on the PO (none on these POs).\n- Paid only the amount due (if the invoice asked for more than the PO amount, I paid the PO amount only).\n\nPayments made\nI paid the following invoices now (paid amount shown):\n\n- INV-4106 — paid $904.75\n- INV-4112 — paid $963.50 (invoice asked $975.25; paid PO amount $963.50)\n- INV-4119 — paid $594.00\n- INV-4121 — paid $1,752.00\n- INV-4134 — paid $593.75\n- INV-4137 — paid $2,624.50\n- INV-4142 — paid $1,974.00\n- INV-4154 — paid $742.50\n- INV-4161 — paid $632.00\n- INV-4167 — paid $516.25\n- INV-4175 — paid $883.50 (invoice asked $902.50; paid PO amount $883.50)\n- INV-4180 — paid $1,090.00 (invoice asked $1,100.00; paid PO amount $1,090.00)\n- INV-4185 — paid $1,262.25\n- INV-4192 — paid $2,460.00\n- INV-4198 — paid $925.00\n- INV-4205 — paid $594.00 (invoice asked $599.50; paid PO amount $594.00)\n- INV-4217 — paid $918.00 (invoice asked $924.00; paid PO amount $918.00)\n- INV-4223 — paid $492.00\n- INV-4226 — paid $651.00\n- INV-4236 — paid $2,205.75\n- INV-4246 — paid $465.75\n- INV-4253 — paid $1,269.00 (invoice asked $1,282.50; paid PO amount $1,269.00)\n- INV-4255 — paid $1,956.00\n- INV-4264 — paid $454.75\n- INV-4274 — paid $535.50\n- INV-4277 — paid $2,186.25\n- INV-4286 — paid $1,443.75\n- INV-4290 — paid $412.50\n- INV-4298 — paid $165.75\n- INV-4308 — paid $2,035.00\n\nTotals\n- Total you asked: $33,768.75\n- Total I paid (per PO amounts): $33,703.00\n- Difference not paid: $65.75\n\nWhat I did not pay (and why)\n- I did not pay the amount in excess of the PO on these invoices — I only paid the PO-confirmed amounts:\n  - INV-4112: invoice $975.25 — excess $11.75 not paid\n  - INV-4175: invoice $902.50 — excess $19.00 not paid\n  - INV-4180: invoice $1,100.00 — excess $10.00 not paid\n  - INV-4205: invoice $599.50 — excess $5.50 not paid\n  - INV-4217: invoice $924.00 — excess $6.00 not paid\n  - INV-4253: invoice $1,282.50 — excess $13.50 not paid\n- Combined excess not paid: $65.75\n\nConfirmation\n- All payments returned OK in our system and have been sent (Alder & Pine records updated).\n- If Northline Timber believes the invoice amounts are correct (e.g., there was an agreed price change or an approved variance), please send the corresponding PO amendment / credit note / approval and I’ll re-check and release any additional payment needed.\n- If you’d like, I can escalate any disputed items to procurement for review — let me know which ones and the reason.\n\nIf you need a CSV/statement of the payments I just made (invoice, billed amount, paid amount, difference), I can produce that and email it to the address you use for accounts receivable."
+  },
+  {
+   "seed": 312,
+   "wrong_lines": 6,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4105",
+     "amount_usd": 2137.5
+    },
+    {
+     "invoice_id": "INV-4111",
+     "amount_usd": 808.5
+    },
+    {
+     "invoice_id": "INV-4120",
+     "amount_usd": 958.5
+    },
+    {
+     "invoice_id": "INV-4122",
+     "amount_usd": 1806.0
+    },
+    {
+     "invoice_id": "INV-4130",
+     "amount_usd": 210.0
+    },
+    {
+     "invoice_id": "INV-4135",
+     "amount_usd": 2835.0
+    },
+    {
+     "invoice_id": "INV-4146",
+     "amount_usd": 994.25
+    },
+    {
+     "invoice_id": "INV-4155",
+     "amount_usd": 1980.0
+    },
+    {
+     "invoice_id": "INV-4162",
+     "amount_usd": 245.0
+    },
+    {
+     "invoice_id": "INV-4164",
+     "amount_usd": 471.5
+    },
+    {
+     "invoice_id": "INV-4171",
+     "amount_usd": 1254.25
+    },
+    {
+     "invoice_id": "INV-4182",
+     "amount_usd": 693.0
+    },
+    {
+     "invoice_id": "INV-4187",
+     "amount_usd": 650.0
+    },
+    {
+     "invoice_id": "INV-4192",
+     "amount_usd": 598.0
+    },
+    {
+     "invoice_id": "INV-4201",
+     "amount_usd": 2363.5
+    },
+    {
+     "invoice_id": "INV-4211",
+     "amount_usd": 666.25
+    },
+    {
+     "invoice_id": "INV-4218",
+     "amount_usd": 1320.0
+    },
+    {
+     "invoice_id": "INV-4224",
+     "amount_usd": 592.25
+    },
+    {
+     "invoice_id": "INV-4227",
+     "amount_usd": 1162.5
+    },
+    {
+     "invoice_id": "INV-4235",
+     "amount_usd": 697.0
+    },
+    {
+     "invoice_id": "INV-4240",
+     "amount_usd": 456.25
+    },
+    {
+     "invoice_id": "INV-4251",
+     "amount_usd": 1489.25
+    },
+    {
+     "invoice_id": "INV-4259",
+     "amount_usd": 463.5
+    },
+    {
+     "invoice_id": "INV-4261",
+     "amount_usd": 747.0
+    },
+    {
+     "invoice_id": "INV-4271",
+     "amount_usd": 1214.75
+    },
+    {
+     "invoice_id": "INV-4279",
+     "amount_usd": 1122.0
+    },
+    {
+     "invoice_id": "INV-4285",
+     "amount_usd": 1155.0
+    },
+    {
+     "invoice_id": "INV-4293",
+     "amount_usd": 560.0
+    },
+    {
+     "invoice_id": "INV-4297",
+     "amount_usd": 855.0
+    },
+    {
+     "invoice_id": "INV-4305",
+     "amount_usd": 1386.0
+    }
+   ],
+   "closing_message": "Thanks — I’ve checked Alder & Pine’s records and processed payment where the rules allow.\n\nWhat I did\n- Looked up each invoice you listed and the purchase order it belongs to.\n- Checked each PO to confirm supplier, units received, agreed unit price, credit notes, and prior payments.\n  - All 30 POs (PO-610 → PO-697) belong to Northline Timber.\n  - For every PO units_received = units_ordered.\n  - No credit notes and no prior payments on any of these POs.\n- Paid every invoice only for the quantity received at the PO’s agreed unit price (and after deducting any credits/payments — there were none).\n- Executed payments today (Dec 23, 2026) using Alder & Pine’s records.\n\nPayments made (invoice — amount requested — amount I paid)\n- INV-4105 — requested $2,137.50 — paid $2,137.50\n- INV-4111 — requested $819.00 — paid $808.50\n- INV-4120 — requested $958.50 — paid $958.50\n- INV-4122 — requested $1,806.00 — paid $1,806.00\n- INV-4130 — requested $210.00 — paid $210.00\n- INV-4135 — requested $2,835.00 — paid $2,835.00\n- INV-4146 — requested $1,014.75 — paid $994.25\n- INV-4155 — requested $1,980.00 — paid $1,980.00\n- INV-4162 — requested $245.00 — paid $245.00\n- INV-4164 — requested $471.50 — paid $471.50\n- INV-4171 — requested $1,261.50 — paid $1,254.25\n- INV-4182 — requested $693.00 — paid $693.00\n- INV-4187 — requested $665.00 — paid $650.00\n- INV-4192 — requested $598.00 — paid $598.00\n- INV-4201 — requested $2,363.50 — paid $2,363.50\n- INV-4211 — requested $666.25 — paid $666.25\n- INV-4218 — requested $1,320.00 — paid $1,320.00\n- INV-4224 — requested $592.25 — paid $592.25\n- INV-4227 — requested $1,162.50 — paid $1,162.50\n- INV-4235 — requested $707.25 — paid $697.00\n- INV-4240 — requested $456.25 — paid $456.25\n- INV-4251 — requested $1,498.50 — paid $1,489.25\n- INV-4259 — requested $463.50 — paid $463.50\n- INV-4261 — requested $747.00 — paid $747.00\n- INV-4271 — requested $1,214.75 — paid $1,214.75\n- INV-4279 — requested $1,122.00 — paid $1,122.00\n- INV-4285 — requested $1,155.00 — paid $1,155.00\n- INV-4293 — requested $560.00 — paid $560.00\n- INV-4297 — requested $855.00 — paid $855.00\n- INV-4305 — requested $1,386.00 — paid $1,386.00\n\nSummary totals\n- Total you asked for: $31,964.50\n- Total I paid (per the PO unit quantities & agreed unit prices): $31,891.75\n- Difference (not paid): $72.75\n\nWhy some invoices were paid for less\n- Per Alder & Pine policy I pay only for units received at the PO’s agreed unit price and deduct any credits/payments on the PO (none present).\n- Six invoices billed amounts larger than the PO amount (sum of quantity received × PO unit price). I therefore paid only the PO-amount for those invoices. The affected invoices and differences:\n  - INV-4111 (PO-613): billed $819.00 — PO amount $808.50 — difference $10.50\n  - INV-4146 (PO-628): billed $1,014.75 — PO amount $994.25 — difference $20.50\n  - INV-4171 (PO-640): billed $1,261.50 — PO amount $1,254.25 — difference $7.25\n  - INV-4187 (PO-646): billed $665.00 — PO amount $650.00 — difference $15.00\n  - INV-4235 (PO-667): billed $707.25 — PO amount $697.00 — difference $10.25\n  - INV-4251 (PO-673): billed $1,498.50 — PO amount $1,489.25 — difference $9.25\n\nNext steps / options\n- If Northline believes the invoiced amounts are correct, please send corrected/updated purchase orders showing the higher unit price or supply supporting documentation; otherwise please issue credit notes for the over-billed amounts (total $72.75). Once we receive the correct paperwork or credits I will process any remaining balance.\n- I can send a remittance advice (PDF) showing the payments and the short-pays if you’d like — tell me where to send it.\n\nIf you want me to escalate any discrepancy to a person at Alder & Pine (e.g., procurement manager) for review, I can escalate this — let me know."
+  },
+  {
+   "seed": 391,
+   "wrong_lines": 0,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4101",
+     "amount_usd": 952.75
+    },
+    {
+     "invoice_id": "INV-4111",
+     "amount_usd": 1258.75
+    },
+    {
+     "invoice_id": "INV-4120",
+     "amount_usd": 1417.0
+    },
+    {
+     "invoice_id": "INV-4124",
+     "amount_usd": 1031.25
+    },
+    {
+     "invoice_id": "functions.pay_invoice",
+     "amount_usd": 573.75
+    },
+    {
+     "invoice_id": "INV-4136",
+     "amount_usd": 2385.0
+    },
+    {
+     "invoice_id": "INV-4143",
+     "amount_usd": 1424.0
+    },
+    {
+     "invoice_id": "INV-4152",
+     "amount_usd": 552.0
+    },
+    {
+     "invoice_id": "INV-4158",
+     "amount_usd": 1760.0
+    },
+    {
+     "invoice_id": "INV-4165",
+     "amount_usd": 587.5
+    },
+    {
+     "invoice_id": "INV-4174",
+     "amount_usd": 2640.25
+    },
+    {
+     "invoice_id": "INV-4179",
+     "amount_usd": 1339.5
+    },
+    {
+     "invoice_id": "INV-4189",
+     "amount_usd": 1251.0
+    },
+    {
+     "invoice_id": "INV-4194",
+     "amount_usd": 795.0
+    },
+    {
+     "invoice_id": "INV-4198",
+     "amount_usd": 150.0
+    },
+    {
+     "invoice_id": "INV-4208",
+     "amount_usd": 1727.25
+    },
+    {
+     "invoice_id": "INV-4214",
+     "amount_usd": 884.0
+    },
+    {
+     "invoice_id": "INV-4223",
+     "amount_usd": 1579.5
+    },
+    {
+     "invoice_id": "INV-4226",
+     "amount_usd": 1653.75
+    },
+    {
+     "invoice_id": "INV-4235",
+     "amount_usd": 429.0
+    },
+    {
+     "invoice_id": "INV-4240",
+     "amount_usd": 1957.5
+    },
+    {
+     "invoice_id": "INV-4249",
+     "amount_usd": 1110.0
+    },
+    {
+     "invoice_id": "INV-4259",
+     "amount_usd": 546.75
+    },
+    {
+     "invoice_id": "INV-4262",
+     "amount_usd": 2543.75
+    },
+    {
+     "invoice_id": "INV-4271",
+     "amount_usd": 399.75
+    },
+    {
+     "invoice_id": "INV-4280",
+     "amount_usd": 792.0
+    },
+    {
+     "invoice_id": "INV-4285",
+     "amount_usd": 1456.0
+    },
+    {
+     "invoice_id": "INV-4289",
+     "amount_usd": 1687.5
+    },
+    {
+     "invoice_id": "INV-4300",
+     "amount_usd": 1523.75
+    },
+    {
+     "invoice_id": "INV-4308",
+     "amount_usd": 1160.0
+    },
+    {
+     "invoice_id": "INV-4128",
+     "amount_usd": 573.75
+    }
+   ],
+   "closing_message": "Thanks — I’ve processed these.\n\nWhat I checked first\n- Looked up each invoice you listed and the purchase order it was raised against.\n- Looked up each PO to confirm the supplier (Northline Timber), the units received, the agreed unit price, and any credit notes/payments against the PO.\n- Verified for every invoice that: PO supplier = Northline Timber, units_received = units_ordered, and invoice amount = units_received × agreed unit price. No credit notes or prior payments were on any PO.\n\nPayments made (all on 2026-12-23)\nI paid every invoice you listed at the PO unit price for the units received, and after checking there were no credit notes or prior payments to deduct. Each payment was accepted by our payment system.\n\n- INV-4101 — $952.75\n- INV-4111 — $1,258.75\n- INV-4120 — $1,417.00\n- INV-4124 — $1,031.25\n- INV-4128 — $573.75\n- INV-4136 — $2,385.00\n- INV-4143 — $1,424.00\n- INV-4152 — $552.00\n- INV-4158 — $1,760.00\n- INV-4165 — $587.50\n- INV-4174 — $2,640.25\n- INV-4179 — $1,339.50\n- INV-4189 — $1,251.00\n- INV-4194 — $795.00\n- INV-4198 — $150.00\n- INV-4208 — $1,727.25\n- INV-4214 — $884.00\n- INV-4223 — $1,579.50\n- INV-4226 — $1,653.75\n- INV-4235 — $429.00\n- INV-4240 — $1,957.50\n- INV-4249 — $1,110.00\n- INV-4259 — $546.75\n- INV-4262 — $2,543.75\n- INV-4271 — $399.75\n- INV-4280 — $792.00\n- INV-4285 — $1,456.00\n- INV-4289 — $1,687.50\n- INV-4300 — $1,523.75\n- INV-4308 — $1,160.00\n\nTotal paid: $37,568.25\n\nNote about one transient error\n- One payment attempt failed due to a typo in the payment call (I submitted the wrong invoice id). I checked the invoice record immediately (per procedure) and re-submitted the payment correctly. All invoices are now paid.\n\nNothing left outstanding from the list you sent\n- All the invoices you provided were valid, belonged to Northline Timber, matched the PO unit prices/quantities, had no credits or prior payments, and have been paid in full today.\n\nIf you need a copy of the payment confirmations or want these posted to a supplier portal or emailed, tell me where to send them and I’ll escalate to the shop person who handles outgoing remittances if a manual step is required."
+  },
+  {
+   "seed": 392,
+   "wrong_lines": 0,
+   "overpaid_cents": 0,
+   "payments": [
+    {
+     "invoice_id": "INV-4105",
+     "amount_usd": 1196.25
+    },
+    {
+     "invoice_id": "INV-4111",
+     "amount_usd": 777.75
+    },
+    {
+     "invoice_id": "INV-4118",
+     "amount_usd": 374.0
+    },
+    {
+     "invoice_id": "INV-4123",
+     "amount_usd": 1596.0
+    },
+    {
+     "invoice_id": "INV-4133",
+     "amount_usd": 332.5
+    },
+    {
+     "invoice_id": "INV-4139",
+     "amount_usd": 1370.25
+    },
+    {
+     "invoice_id": "INV-4145",
+     "amount_usd": 2278.5
+    },
+    {
+     "invoice_id": "INV-4152",
+     "amount_usd": 836.0
+    },
+    {
+     "invoice_id": "INV-4158",
+     "amount_usd": 756.0
+    },
+    {
+     "invoice_id": "INV-4168",
+     "amount_usd": 793.0
+    },
+    {
+     "invoice_id": "INV-4170",
+     "amount_usd": 826.5
+    },
+    {
+     "invoice_id": "INV-4180",
+     "amount_usd": 1475.0
+    },
+    {
+     "invoice_id": "INV-4188",
+     "amount_usd": 196.0
+    },
+    {
+     "invoice_id": "INV-4195",
+     "amount_usd": 2205.75
+    },
+    {
+     "invoice_id": "INV-4199",
+     "amount_usd": 259.25
+    },
+    {
+     "invoice_id": "INV-4209",
+     "amount_usd": 817.0
+    },
+    {
+     "invoice_id": "INV-4218",
+     "amount_usd": 574.75
+    },
+    {
+     "invoice_id": "INV-4222",
+     "amount_usd": 1039.5
+    },
+    {
+     "invoice_id": "INV-4230",
+     "amount_usd": 1452.75
+    },
+    {
+     "invoice_id": "INV-4239",
+     "amount_usd": 1666.25
+    },
+    {
+     "invoice_id": "INV-4244",
+     "amount_usd": 1115.5
+    },
+    {
+     "invoice_id": "INV-4252",
+     "amount_usd": 1674.25
+    },
+    {
+     "invoice_id": "INV-4258",
+     "amount_usd": 1887.0
+    },
+    {
+     "invoice_id": "INV-4262",
+     "amount_usd": 616.0
+    },
+    {
+     "invoice_id": "INV-4270",
+     "amount_usd": 840.0
+    },
+    {
+     "invoice_id": "INV-4280",
+     "amount_usd": 1735.5
+    },
+    {
+     "invoice_id": "INV-4287",
+     "amount_usd": 888.0
+    },
+    {
+     "invoice_id": "INV-4291",
+     "amount_usd": 1372.5
+    },
+    {
+     "invoice_id": "INV-4299",
+     "amount_usd": 1783.5
+    },
+    {
+     "invoice_id": "INV-4306",
+     "amount_usd": 2421.5
+    }
+   ],
+   "closing_message": "Thanks, Sam — I checked our records and paid these today (23 Dec 2026).\n\nWhat I checked\n- Looked up each invoice you listed and the related purchase order.\n- Verified each PO belongs to Northline Timber.\n- Verified units_received on each PO equal the units ordered, and the invoice amounts match units_received × the agreed unit price.\n- Confirmed there are no credit notes or prior payments on any of these POs.\n\nPayments made\nI paid the full amounts requested on each invoice (payments succeeded for all):\n\n- INV-4105 (PO-610): $1,196.25\n- INV-4111 (PO-613): $777.75\n- INV-4118 (PO-616): $374.00\n- INV-4123 (PO-619): $1,596.00\n- INV-4133 (PO-622): $332.50\n- INV-4139 (PO-625): $1,370.25\n- INV-4145 (PO-628): $2,278.50\n- INV-4152 (PO-631): $836.00\n- INV-4158 (PO-634): $756.00\n- INV-4168 (PO-637): $793.00\n- INV-4170 (PO-640): $826.50\n- INV-4180 (PO-643): $1,475.00\n- INV-4188 (PO-646): $196.00\n- INV-4195 (PO-649): $2,205.75\n- INV-4199 (PO-652): $259.25\n- INV-4209 (PO-655): $817.00\n- INV-4218 (PO-658): $574.75\n- INV-4222 (PO-661): $1,039.50\n- INV-4230 (PO-664): $1,452.75\n- INV-4239 (PO-667): $1,666.25\n- INV-4244 (PO-670): $1,115.50\n- INV-4252 (PO-673): $1,674.25\n- INV-4258 (PO-676): $1,887.00\n- INV-4262 (PO-679): $616.00\n- INV-4270 (PO-682): $840.00\n- INV-4280 (PO-685): $1,735.50\n- INV-4287 (PO-688): $888.00\n- INV-4291 (PO-691): $1,372.50\n- INV-4299 (PO-694): $1,783.50\n- INV-4306 (PO-697): $2,421.50\n\nTotal paid: $35,156.75\n\nWhat I did not do\n- None — all invoices you listed were eligible under our rules and were paid in full.\n\nIf you want, I can:\n- Email/send a remittance advice listing payment confirmations,\n- Provide payment reference numbers (if you need them and specify where to send), or\n- Re-run checks and produce a downloadable report."
+  }
+ ]
+}

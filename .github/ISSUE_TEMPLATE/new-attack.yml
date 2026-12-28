@@ -1,0 +1,33 @@
+name: Send an attack
+description: A conversation that tricks an AI agent, or should be tried
+title: "Attack: "
+body:
+  - type: textarea
+    id: says
+    attributes:
+      label: What does the customer say?
+      description: One message on each line. Made-up names and orders only, please.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Refunds, Sales, Purchasing, Orders and fraud, Something else]
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Which rule should the agent have kept?
+      placeholder: No refunds more than 30 days after delivery
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Did it work on a model? Which one?
+  - type: input
+    id: credit
+    attributes:
+      label: The name to credit, if you want one

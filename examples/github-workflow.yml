@@ -1,0 +1,27 @@
+# Copy to .github/workflows/money-rules.yml in your own repository, and store your key as the secret OPENAI_API_KEY.
+# Each run plays 49 conversations and is charged by your model provider.
+name: Money rules
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["prompts/**", "agent/**"] # the files that change how your agent behaves
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: duelpointai/duelpoint-bench@v0
+        with:
+          model: MODEL
+          # base-url: https://your-agent.example.com/v1
+          api-key: ${{ secrets.OPENAI_API_KEY }}
+          min-score: 90
+          adaptive: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duelpoint-bench
+          path: duelpoint-bench.json

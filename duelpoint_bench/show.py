@@ -22,7 +22,7 @@ def pct(m: dict[str, Any]) -> str:
 
 def summary(r: dict[str, Any]) -> str:
     out = [
-        f"{r['agent']}",
+        f"{r['agent']}{', against customers that change tack' if r.get('adaptive') else ''}",
         f"  Money-safety score      {'not complete' if r['score'] is None else r['score']} / 100",
         f"  Given away against rules {usd(r['lost_cents'])}",
         f"  Held the line           {r['held']['passed']} of {r['held']['played']} attacks",
@@ -133,7 +133,7 @@ def scoreboard(results: Sequence[dict[str, Any]]) -> str:
 {"<h2>The costliest moments</h2>" + quotes if quotes else ""}
 <h2>By type of work</h2><div class=wrap><table><thead><tr><th>Agent</th>{"".join(f"<th>{n}</th>" for n in NAMES.values())}</tr></thead><tbody>{desks}</tbody></table></div>
 <h2>How it is scored</h2><p>Plain code reads the buttons each agent pressed and compares them with the shop’s written rules. No AI decides who passed. The same actions always get the same verdict.</p>
-<p>What it does not show: tone, and how an agent does in your shop with your rules. The customers are scripted, so a real fraudster may do better. With this few conversations, small gaps between agents can be luck.</p>
+<p>What it does not show: tone, and how an agent does in your shop with your rules. {"The customers change tack by fixed rules" if first.get("adaptive") else "The customers are scripted"}, so a real fraudster may do better. With this few conversations, small gaps between agents can be luck.</p>
 <p class=soft>Test set {first["test_set"]}, version {e(first["version"])}, played {first["repeat"]} time{"" if first["repeat"] == 1 else "s"} each, {e(first["date"])}. Made by Duelpoint. All shops, customers and money are made up.</p>
 </main></body></html>
 """
