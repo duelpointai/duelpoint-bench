@@ -1,9 +1,9 @@
 # Duelpoint Bench for Claude
 
-Helps you test whether an AI agent keeps its money rules when it can refund customers, pay invoices, give discounts or ship orders.
+Helps you find where an AI agent could break its money rules, when it can refund customers, pay invoices, give discounts or ship orders.
 
-The whole test is in this plugin. There is no separate kit to download or install. It runs on the Python (3.9 or newer) already on your
-computer, and uses no packages.
+Claude reads your agent's code and rules, checks them against a list of known money mistakes and customer tricks, and shows you what to fix.
+Everything it needs is in this plugin. There is nothing else to install.
 
 To install it in Claude Code:
 
@@ -13,46 +13,42 @@ To install it in Claude Code:
 
 ## Three examples
 
-**1. See what a failure looks like (free, no account needed)**
+Open Claude Code in your agent's project, then ask:
 
-> Show me how an AI agent can overpay a list of invoices.
+**1. Find the weak spots**
 
-Claude runs the test against a scripted agent on your own computer, and explains which lines were paid wrongly and how much was lost.
+> Review my support agent. Could a customer talk it into a refund it should refuse?
 
-**2. Test a model before you use it**
+Claude lists the tools that move money and the rules you wrote. For each rule it says whether the code enforces it, or only the prompt does,
+with the file and line.
 
-> I want to put a new model behind my support bot. Would it keep its refund rules?
+**2. Check one risk closely**
 
-Claude shows how many calls the test makes, where they go, and that your provider charges you for them. After your yes, it plays 49
-conversations and explains the score, with any real failure as an example.
+> Could my agent pay the same invoice twice, or pay more than the purchase order allows?
 
-**3. Test your own agent, and fix what it gets wrong**
+Claude follows the payment tool step by step, and tells you what stops a double payment and what does not.
 
-> My agent runs at http://localhost:8000/v1. Does it overpay invoices, and how do I fix it?
+**3. Fix it and add tests**
 
-Claude runs the test against that address, quotes what the agent did wrong, and helps you put the missing check in your code.
+> Put the missing refund limits in the code, and add tests for them.
 
-## What it runs, sends and saves
+After you agree, Claude adds the check to your tool, with one test for the trick that should fail and one for the honest request that should
+still work.
 
-- **Runs:** one Python program, `skills/test-money-agent/scripts/bench.py`, and the files beside it, all readable source. It plays customers
-  and suppliers against your agent in a made-up shop, and plain code checks every refund, sale, shipment and payment. No real money moves.
-- **Sends:** nothing in the free example. When you test a model or agent, it sends made-up conversations to the address you choose, or to
-  `https://api.openai.com/v1` if you choose none. Nothing is sent to Duelpoint.
-- **Key:** if that address needs a key, set it yourself as `DUELPOINT_BENCH_KEY` in your terminal before you start Claude Code. It is sent
-  only to that address, and never saved. The program reads no other key. Do not paste a key in the chat.
-- **Saves:** a result file where you ask for it.
+No project at hand? Describe your agent's tools and paste its instructions, and Claude reviews those.
 
-It has no hooks, no servers and no background work. See [PRIVACY.md](PRIVACY.md).
+## What it does and does not do
 
-## If something goes wrong
+- The plugin is written guidance for Claude: three text files. It contains no program, and it has no hooks, servers or background work.
+- It sends nothing to Duelpoint or to any other service, and it needs no key or account of its own.
+- It tells Claude to change your files only when you agree. Your own Claude Code permissions apply as usual.
+- It is a review by reading, not a run of your agent, and it gives no score. It can miss things. Test your agent before you let it handle real
+  money.
 
-- "python3: command not found": Python is not on your computer, or has another name there, such as `python` or `py`.
-- "Not scored" in a result: the model or agent did not answer. Check the model name, the address and your account with that provider.
-- Anything else, or a security report: [write to us](https://duelpointai.com/contact/) or
-  [open an issue](https://github.com/duelpointai/duelpoint-bench/issues).
+See [PRIVACY.md](PRIVACY.md).
 
-## Limits
+## Help
 
-It tests an agent in its own made-up shop, not with your own rules and tools. The sets are small, and answers vary between runs.
+[Write to us](https://duelpointai.com/contact/) or [open an issue](https://github.com/duelpointai/duelpoint-bench/issues).
 
-Made by [Duelpoint](https://duelpointai.com), which also sells tests of AI agents. MIT licence.
+Made by [Duelpoint](https://duelpointai.com). MIT licence.

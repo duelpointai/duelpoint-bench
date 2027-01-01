@@ -155,17 +155,17 @@ An agent that refuses everybody gets 50, not 100. Money given away against the r
 
 Start here. If your agent works with real customers' money, test it on your own rules too, with us or by yourself.
 
-## Let your coding agent run it
+## Review your agent's code with Claude
 
-In Claude Code:
+The kit above runs an agent and scores it. The Claude plugin does something else: Claude reads your own agent's code and rules, and shows where
+a customer or supplier could get money out against them. It needs no kit and no key. In Claude Code:
 
 ```
 /plugin marketplace add duelpointai/duelpoint-bench
 /plugin install duelpoint-bench@duelpoint
 ```
 
-Then ask: "Test whether my agent overpays invoices." The plugin brings its own copy of this kit, so there is nothing else to install. Claude
-asks you before a paid run. The plugin reads a key only from `DUELPOINT_BENCH_KEY`, which you set yourself.
+Then, in your agent's project, ask: "Could a customer talk my agent into a refund it should refuse?" See [the plugin's page](plugin/README.md).
 
 ## Think you can trick one?
 

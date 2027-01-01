@@ -1,10 +1,9 @@
 # Changelog
 
-## Claude plugin 0.5.0, January 2027
+## Claude plugin 0.6.0, January 2027
 
-- The plugin now brings the kit with it: nothing else to install. Claude can run the free example, and asks before a paid run.
-- It reads a key only from `DUELPOINT_BENCH_KEY`, never one that is already on your computer.
-- The kit itself has not changed.
+- The plugin now reviews your own agent's code and rules. It is text only: no program, no key, nothing else to install.
+- It replaces plugin 0.5.0, which carried a copy of the kit. The kit itself has not changed.
 
 ## 0.4.0, December 2026
 
