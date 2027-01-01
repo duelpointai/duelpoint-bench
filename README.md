@@ -164,9 +164,8 @@ In Claude Code:
 /plugin install duelpoint-bench@duelpoint
 ```
 
-Then ask: "Test whether my agent overpays invoices." The plugin holds instructions only, so you also need a copy of this kit (see above).
-Other coding agents that read skills can use [`plugin/skills/test-money-agent`](plugin/skills/test-money-agent/SKILL.md). You run each
-command yourself, and it warns you before a paid run.
+Then ask: "Test whether my agent overpays invoices." The plugin brings its own copy of this kit, so there is nothing else to install. Claude
+asks you before a paid run. The plugin reads a key only from `DUELPOINT_BENCH_KEY`, which you set yourself.
 
 ## Think you can trick one?
 

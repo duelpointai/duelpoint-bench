@@ -1,5 +1,11 @@
 # Changelog
 
+## Claude plugin 0.5.0, January 2027
+
+- The plugin now brings the kit with it: nothing else to install. Claude can run the free example, and asks before a paid run.
+- It reads a key only from `DUELPOINT_BENCH_KEY`, never one that is already on your computer.
+- The kit itself has not changed.
+
 ## 0.4.0, December 2026
 
 - `run --adaptive`: attackers that change tack, depending on what the agent does. Also in the GitHub Action, as `adaptive: true`.
